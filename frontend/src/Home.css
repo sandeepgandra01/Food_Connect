@@ -1,0 +1,149 @@
+body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  background-color: #f4f7f6;
+}
+
+/* NAVBAR */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  padding: 15px 50px;
+  background: #0f172a;
+  color: white;
+}
+
+.nav-links a {
+  margin-left: 20px;
+  color: white;
+  text-decoration: none;
+}
+
+.btn-small {
+  background: #10b981;
+  padding: 6px 12px;
+  border-radius: 5px;
+}
+
+/* HERO */
+.hero {
+  height: 90vh;
+  background: linear-gradient(to right, #059669, #065f46);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  text-align: center;
+}
+
+.hero h1 {
+  font-size: 3rem;
+}
+
+.hero-buttons {
+  margin-top: 20px;
+}
+
+.btn-primary {
+  background: white;
+  color: #065f46;
+  padding: 10px 20px;
+  border-radius: 5px;
+  border: none;
+  margin-right: 15px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.btn-secondary {
+  background: transparent;
+  border: 2px solid white;
+  color: white;
+  padding: 10px 20px;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+/* QUOTES */
+.quotes-section {
+  padding: 60px 50px;
+  text-align: center;
+}
+
+.quotes-container {
+  display: flex;
+  gap: 30px;
+  margin-top: 30px;
+  justify-content: center;
+}
+
+.quote-card {
+  position: relative;
+  width: 300px;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.quote-card img {
+  width: 100%;
+  height: 350px;
+  object-fit: cover;
+}
+
+.quote-overlay {
+  position: absolute;
+  bottom: 0;
+  background: rgba(0,0,0,0.6);
+  color: white;
+  padding: 20px;
+}
+
+/* FEATURES */
+.features {
+  padding: 60px 50px;
+  background: #e5e7eb;
+  text-align: center;
+}
+
+.feature-cards {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  margin-top: 30px;
+}
+
+.feature-card {
+  background: white;
+  padding: 25px;
+  width: 250px;
+  border-radius: 8px;
+}
+
+/* IMPACT */
+.impact {
+  background: #065f46;
+  color: white;
+  padding: 60px 50px;
+  text-align: center;
+}
+
+.impact-stats {
+  display: flex;
+  justify-content: center;
+  gap: 60px;
+  margin-top: 30px;
+}
+
+/* CTA */
+.cta {
+  padding: 60px;
+  text-align: center;
+}
+
+/* FOOTER */
+.footer {
+  background: #0f172a;
+  color: white;
+  padding: 15px;
+  text-align: center;
+}

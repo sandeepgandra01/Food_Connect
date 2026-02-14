@@ -1,0 +1,137 @@
+/* ================= NAVBAR ================= */
+
+.navbar { 
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 40px;
+  background: #0a3d62;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+
+/* Logo */
+.logo {
+  color: white;
+  font-size: 22px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+/* Nav Links */
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 25px;
+  align-items: center;
+  padding-right: 120px;
+  margin: 0;
+}
+
+.nav-links li {
+  position: relative;
+}
+
+/* Normal Links */
+.nav-links a {
+  text-decoration: none;
+  color: white;
+  font-size: 15px;
+  transition: color 0.3s ease;
+}
+
+.nav-links a:hover {
+  color: #2ecc71;
+}
+
+/* Buttons */
+.nav-btn {
+  background: transparent;
+  border: none;
+  color: white;
+  font-size: 15px;
+  cursor: pointer;
+  transition: color 0.3s ease;
+}
+
+.nav-btn:hover {
+  color: #2ecc71;
+}
+
+/* Register Button Special Style */
+.register-btn {
+  background: #2ecc71;
+  padding: 8px 15px;
+  border-radius: 5px;
+  font-weight: 500;
+  color: white;
+  transition: background 0.3s ease;
+}
+
+.register-btn:hover {
+  background: #27ae60;
+}
+
+/* ================= DROPDOWN ================= */
+
+.dropdown-menu {
+  position: absolute;
+  top: 40px;
+  left: 0;
+  background: white;
+  list-style: none;
+  padding: 10px 0;
+  width: 180px;
+  border-radius: 6px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+
+  /* Hide by default */
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(10px);
+  transition: all 0.3s ease;
+}
+
+/* Dropdown Items */
+.dropdown-menu li {
+  padding: 8px 15px;
+}
+
+.dropdown-menu li a {
+  color: #333;
+  text-decoration: none;
+  display: block;
+  transition: background 0.3s ease;
+}
+
+.dropdown-menu li:hover {
+  background: #f1f1f1;
+}
+
+/* Show Dropdown on Hover */
+.nav-links li:hover .dropdown-menu {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+/* ================= PAGE FIX FOR FIXED NAV ================= */
+
+body {
+  margin: 0;
+  padding-top: 80px; /* Prevent content hiding under navbar */
+}
+
+.logo-link {
+  text-decoration: none;
+  color: white;
+}
+
+.logo-link:hover {
+  color: #2ecc71;
+}

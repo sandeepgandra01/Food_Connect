@@ -1,0 +1,82 @@
+import donationModel from "../schema/donationModel.js";
+import donor from "../schema/donorModel.js";
+import jwt from 'jsonwebtoken'
+
+export const registerDonor = async(req,res)=>{
+    try{
+        let {name, phone, password,email} = req.body
+    if(!phone||!name||!password){
+        let err = new Error("Complete all details")
+        throw err;
+    }
+    // let existeduser = donor.get({phone: phone})
+    // if(existeduser){
+    //     let err = new Error("user exists")
+    //     throw err;
+    // }
+    
+        let obj = new donor({phone, name, email, password})
+        let result = await obj.save()
+        const token = jwt.sign(
+            {_id: result._id, role: "donor"},
+            process.env.JWT_SECRET,
+            {expiresIn: "10h"}
+        )
+        console.log(result, token)
+        res.json({token})   
+    }
+    catch(err){
+        console.log(err.message)
+    }
+}
+
+
+export const donorlogin = async(req, res, next)=>{
+    console.log("inside donor login")
+    try{
+        let {phone, password,email} = req.body
+        if(!phone||!password||!email){
+            let err = new Error("Complete all details")
+            throw err;
+        }
+        const user = await donor.findOne({email:email})
+        if(!user){
+            let err = new Error("user not found")
+            throw err;
+        }
+        // console.log(`${phone}  ${password}  ${email}`)
+        // let {name, email, password, phone, ...otherdetails} = user
+        if(password !== user.password || phone !== user.phone || email!==user.email){
+            let err = new Error("Incorrect phone or password")
+            throw err;
+        }
+        const token = jwt.sign(
+            {_id: user._id, role: "donor"},
+            process.env.JWT_SECRET,
+            {expiresIn: "10h"}
+        )
+        console.log("Login successful")
+        return res.json({token, user})
+        console.log("After response")
+        
+    }catch(err){
+        return res.json({"message":err.message})
+        console.log(err.message)
+    }
+}
+
+export const donatefood = async(req, res)=>{
+    try{
+        let {name,phone,address, quantity, expirytime, description, image, status} = req.body
+        if(!name||!phone||!address||!quantity||!expirytime||!description||!status){
+            const err = new Error("Incomplete details")
+            throw err
+        }
+        let obj = new donation({name,phone,address, quantity, expirytime, description, image, status})
+        const result = await obj.save();
+        res.json({"message":"sucess"})
+    }catch(err){
+        res.json({"message":err.message})
+        console.log(err.message)
+    }
+}

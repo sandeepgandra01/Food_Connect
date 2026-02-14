@@ -1,0 +1,103 @@
+import React, { useState } from "react";
+import "./auth.css";
+import axios from "axios";
+import { useNavigate } from "react-router-dom";
+
+function DonarRegister() {
+  const navigate = useNavigate();
+
+  const [data, setData] = useState({
+    name: "",
+    email: "",
+    phone: "",
+    password: "",
+    confirmPassword: ""
+  });
+
+  async function handleSubmit(e) {
+    e.preventDefault();
+
+    if (data.password !== data.confirmPassword) {
+      alert("Passwords do not match!");
+      return;
+    }
+
+    try {
+      const response = await axios.post(
+        "http://localhost:3001/donor/register",
+        data
+      );
+
+      console.log(response.data);
+
+      alert("Registration Successful!");
+      navigate("/profile");
+    } catch (err) {
+      console.log(err.message);
+    }
+  }
+
+  return (
+    <div className="auth-container">
+      <div className="auth-box">
+        <h2>Donor Registration</h2>
+
+        <form onSubmit={handleSubmit}>
+          <input
+            type="text"
+            placeholder="Full Name"
+            value={data.name}
+            onChange={(e) =>
+              setData({ ...data, name: e.target.value })
+            }
+            required
+          />
+
+          <input
+            type="email"
+            placeholder="Email"
+            value={data.email}
+            onChange={(e) =>
+              setData({ ...data, email: e.target.value })
+            }
+            required
+          />
+
+          <input
+            type="tel"
+            placeholder="Phone Number"
+            value={data.phone}
+            onChange={(e) =>
+              setData({ ...data, phone: e.target.value })
+            }
+            required
+          />
+
+          <input
+            type="password"
+            placeholder="Password"
+            value={data.password}
+            onChange={(e) =>
+              setData({ ...data, password: e.target.value })
+            }
+            required
+          />
+
+          <input
+            type="password"
+            placeholder="Confirm Password"
+            value={data.confirmPassword}
+            onChange={(e) =>
+              setData({ ...data, confirmPassword: e.target.value })
+            }
+            required
+          />
+
+          <button type="submit">Register as Donor</button>
+        </form>
+      </div>
+    </div>
+  );
+}
+
+export default DonarRegister;
