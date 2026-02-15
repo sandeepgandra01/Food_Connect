@@ -1,19 +1,20 @@
-import donationModel from "../schema/donationModel.js";
+import donation from "../schema/donationModel.js";
 import donor from "../schema/donorModel.js";
 import jwt from 'jsonwebtoken'
 
 export const registerDonor = async(req,res)=>{
+    console.log("Inside donor registration")
     try{
         let {name, phone, password,email} = req.body
     if(!phone||!name||!password){
         let err = new Error("Complete all details")
         throw err;
     }
-    // let existeduser = donor.get({phone: phone})
-    // if(existeduser){
-    //     let err = new Error("user exists")
-    //     throw err;
-    // }
+    let existeduser = donor.findOne({email: email})
+    if(existeduser){
+        let err = new Error("user exists")
+        throw err;
+    }
     
         let obj = new donor({phone, name, email, password})
         let result = await obj.save()
@@ -23,10 +24,11 @@ export const registerDonor = async(req,res)=>{
             {expiresIn: "10h"}
         )
         console.log(result, token)
-        res.json({token})   
+        return res.json({token, user})   
     }
     catch(err){
         console.log(err.message)
+        return res.status(400).json({ message: err.message });
     }
 }
 
@@ -60,8 +62,8 @@ export const donorlogin = async(req, res, next)=>{
         console.log("After response")
         
     }catch(err){
-        return res.json({"message":err.message})
         console.log(err.message)
+        return res.json({"message":err.message})
     }
 }
 
