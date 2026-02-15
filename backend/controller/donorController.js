@@ -10,14 +10,15 @@ export const registerDonor = async(req,res)=>{
         let err = new Error("Complete all details")
         throw err;
     }
-    let existeduser = donor.findOne({email: email})
+    let existeduser = await donor.findOne({email: email})
+    console.log(existeduser)
     if(existeduser){
         let err = new Error("user exists")
         throw err;
     }
     
-        let obj = new donor({phone, name, email, password})
-        let result = await obj.save()
+        let user = new donor({phone, name, email, password})
+        let result = await user.save()
         const token = jwt.sign(
             {_id: result._id, role: "donor"},
             process.env.JWT_SECRET,
