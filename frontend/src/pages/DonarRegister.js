@@ -23,14 +23,11 @@ function DonarRegister() {
     }
 
     try {
-      const response = await axios.post(
-        "http://localhost:3001/donor/register",
-        data
-      );
-
-      console.log(response.data);
-
-      alert("Registration Successful!");
+      const response = await axios.post("http://localhost:3001/donor/register",data);
+      console.log(response)
+      localStorage.setItem("token", response.data.token);
+      localStorage.setItem("user", JSON.stringify(response.data.user));
+      // alert("Registration Successful!");
       navigate("/profile");
     } catch (err) {
       console.log(err.message);

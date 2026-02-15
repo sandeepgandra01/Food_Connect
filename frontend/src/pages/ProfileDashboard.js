@@ -5,9 +5,11 @@ import "./dashboard.css";
 function ProfileDashboard() {
 
   const navigate = useNavigate();
+  const token = localStorage.getItem("token");
   const user = JSON.parse(localStorage.getItem("user"));
 
-  if (!user) {
+
+  if (!token) {
     return (
       <div className="dashboard-container">
         <h2>Please login first</h2>
@@ -26,8 +28,8 @@ function ProfileDashboard() {
 
       {/* Welcome Section */}
       <div className="dashboard-header">
-        <h1>Welcome, {user.name} 👋</h1>
-        <p>You are logged in as <strong>{user.role.toUpperCase()}</strong></p>
+        <h1>Welcome👋</h1>
+        <p>You are logged in as <strong>{user.role}</strong></p>
       </div>
 
       {/* Profile Card */}

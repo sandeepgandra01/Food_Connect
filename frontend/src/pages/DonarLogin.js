@@ -13,14 +13,14 @@ function DonarLogin() {
   });
 
   async function handlesubmit(e) {
-    e.preventDefault();   // 🔥 VERY IMPORTANT
+    e.preventDefault();  
 
     try {
-      const response = await axios.post("http://localhost:3001/donor/login",data);
-      console.log(response.data);
-      localStorage.setItem('token',response.data.token)
-      
-      navigate("/profile");   
+      const response = await axios.post("http://localhost:3001/donor/login", data);
+      localStorage.setItem("token", response.data.token);
+      localStorage.setItem("user", JSON.stringify(response.data.user));
+      navigate("/profile");
+  
     } catch (err) {
       console.log(err.message);
     }
