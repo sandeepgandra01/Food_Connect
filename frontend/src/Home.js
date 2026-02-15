@@ -3,6 +3,10 @@ import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
 import "./Home.css";
 import bgVideo from "./assets/food-bg.mp4"; // import video
+import video2 from "./assets/video2.mp4";
+import video3 from "./assets/video3.mp4";
+import video4 from "./assets/video4.mp4";
+
 
 function Home() {
   return (
@@ -38,10 +42,9 @@ function Home() {
 
         <div className="quotes-container">
           <div className="quote-card">
-            <img
-              src="https://images.unsplash.com/photo-1606787366850-de6330128bfc"
-              alt="Hungry Child"
-            />
+           <video autoPlay loop muted playsInline className="quote-video">
+          <source src={video2} type="video/mp4" />
+        </video>
             <div className="quote-overlay">
               <p>“Hunger is not a problem. It is an obscenity.”</p>
               <span>— Anne Frank</span>
@@ -49,10 +52,9 @@ function Home() {
           </div>
 
           <div className="quote-card">
-            <img
-              src="https://images.unsplash.com/photo-1593113598332-cd288d649433"
-              alt="Food Donation"
-            />
+            <video autoPlay loop muted playsInline className="quote-video">
+          <source src={video3} type="video/mp4" />
+        </video>
             <div className="quote-overlay">
               <p>“There is enough food in the world for everyone.”</p>
               <span>— Josette Sheeran</span>
@@ -60,10 +62,9 @@ function Home() {
           </div>
 
           <div className="quote-card">
-            <img
-              src="https://images.unsplash.com/photo-1581579186913-45ac3e6efe93"
-              alt="Helping Children"
-            />
+            <video autoPlay loop muted playsInline className="quote-video">
+          <source src={video4} type="video/mp4" />
+        </video>
             <div className="quote-overlay">
               <p>“Ending hunger is a choice we can make.”</p>
               <span>— Nelson Mandela</span>
