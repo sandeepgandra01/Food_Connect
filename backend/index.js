@@ -6,7 +6,7 @@ import cors from 'cors'
 import { ngorouter } from './routes/ngoroutes.js';
 
 const app = express();
-config();
+config(); 
 app.use(cors({
     origin: "http://localhost:3000",
     credentials: true
