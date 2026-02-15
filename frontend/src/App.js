@@ -14,12 +14,12 @@ function App() {
     <>
       <Navbar></Navbar>
       <Routes>
-        <Route path="/" element={<Home />} />
-        <Route path="/donor-login" element={<DonarLogin/>} />
+        <Route path="/" element={<Home></Home>} />
+        <Route path="/donor-login" element={<DonarLogin></DonarLogin>} />
         <Route path="/ngo-login" element={<NgoLogin></NgoLogin>} />
-        <Route path="/donor-register" element={<DonarRegister/>} />
-        <Route path="/ngo-register" element={<NgoRegister/>} />  
-        <Route path="/profile" element={<ProfileDashboard/>} />  
+        <Route path="/donor-register" element={<DonarRegister></DonarRegister>} />
+        <Route path="/ngo-register" element={<NgoRegister></NgoRegister>} />  
+        <Route path="/profile" element={<ProfileDashboard></ProfileDashboard>} />  
       </Routes>
     </>
   );
