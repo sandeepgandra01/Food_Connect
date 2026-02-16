@@ -3,7 +3,7 @@ import jwt from "jsonwebtoken";
 export const authMiddleware = (req, res, next) => {
   try {
     const authHeader = req.headers.authorization;
-
+    console.log("inside authmiddleware")
     if (!authHeader || !authHeader.startsWith("Bearer ")) {
       const error = new Error("No token provided");
       error.status = 401;
@@ -15,9 +15,9 @@ export const authMiddleware = (req, res, next) => {
     const decoded = jwt.verify(token, process.env.JWT_SECRET);
 
     // Attach user info to request
-    req.userId = decoded.id;
-    req.userType = decoded.type; // donor or ngo
-
+    req.userId = decoded._id;
+    req.userType = decoded.role; // donor or ngo
+    console.log(req.userId, req.userType)
     next();
   } catch (err) {
     err.status = 401;

@@ -1,6 +1,7 @@
 import donation from "../schema/donationModel.js";
 import donor from "../schema/donorModel.js";
 import jwt from 'jsonwebtoken'
+import {hash, compare} from 'bcrypt'
 
 export const registerDonor = async(req,res)=>{
     console.log("Inside donor registration")
@@ -13,18 +14,18 @@ export const registerDonor = async(req,res)=>{
     let existeduser = await donor.findOne({email: email})
     console.log(existeduser)
     if(existeduser){
-        let err = new Error("user exists")
+        let err = new Error("user exists, please login")
         throw err;
     }
-    
-        let user = new donor({phone, name, email, password})
-        let result = await user.save()
-        const token = jwt.sign(
-            {_id: result._id, role: "donor"},
-            process.env.JWT_SECRET,
-            {expiresIn: "10h"}
-        )
-        console.log(result, token)
+    let hashpwd = await hash(password, 10)
+    let user = new donor({phone, name, email, password:hashpwd})
+    let result = await user.save()
+    const token = jwt.sign(
+        {_id: result._id, role: "donor"},
+        process.env.JWT_SECRET,
+        {expiresIn: "10h"}
+    )
+        console.log(token)
         return res.json({token, user})   
     }
     catch(err){
@@ -49,8 +50,10 @@ export const donorlogin = async(req, res, next)=>{
         }
         // console.log(`${phone}  ${password}  ${email}`)
         // let {name, email, password, phone, ...otherdetails} = user
-        if(password !== user.password || phone !== user.phone || email!==user.email){
-            let err = new Error("Incorrect phone or password")
+        const match = await compare(password, user.password)
+        console.log(match)
+        if(!match){
+            let err = new Error("Incorrect password")
             throw err;
         }
         const token = jwt.sign(
@@ -60,7 +63,6 @@ export const donorlogin = async(req, res, next)=>{
         )
         console.log("Login successful")
         return res.json({token, user})
-        console.log("After response")
         
     }catch(err){
         console.log(err.message)
@@ -70,6 +72,7 @@ export const donorlogin = async(req, res, next)=>{
 
 export const donatefood = async(req, res)=>{
     try{
+        console.log("inside donation fuction")
         let {name,phone,address, quantity, expirytime, description, image, status} = req.body
         if(!name||!phone||!address||!quantity||!expirytime||!description||!status){
             const err = new Error("Incomplete details")
@@ -77,9 +80,14 @@ export const donatefood = async(req, res)=>{
         }
         let obj = new donation({name,phone,address, quantity, expirytime, description, image, status})
         const result = await obj.save();
-        res.json({"message":"sucess"})
+        console.log("after saving document")
+        return res.json({"message":"sucess"})
     }catch(err){
-        res.json({"message":err.message})
         console.log(err.message)
+        return res.json({"message":err.message})
     }
 }
+
+// export const deletuser = async(req, res){
+//     // 
+// }

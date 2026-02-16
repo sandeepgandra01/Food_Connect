@@ -43,7 +43,7 @@ function Home() {
 
   return (
     <>
-      <Navbar />
+
 
       {/* HERO SECTION */}
       <section className="hero">

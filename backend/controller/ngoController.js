@@ -1,7 +1,8 @@
-import donations from "../schema/donationModel.js";
+import donation from "../schema/donationModel.js";
 import donor from "../schema/donorModel.js";
 import ngo from "../schema/ngoModel.js";
 import jwt from "jsonwebtoken";
+import { hash, compare } from "bcrypt";
 
 
 export const registerNgo = async(req,res)=>{
@@ -11,7 +12,8 @@ export const registerNgo = async(req,res)=>{
         let err = new Error("Complete all details")
         throw err;
     }
-        let obj = new ngo({organizationName, phone, password,email, address,registrationNumber})
+    let hashpwd =await hash(password, 10);
+        let obj = new ngo({organizationName, phone, password:hashpwd,email, address,registrationNumber})
         let result = await obj.save()
         const token = jwt.sign(
                     {_id: result._id, role: "ngo"},
@@ -31,16 +33,17 @@ export const registerNgo = async(req,res)=>{
 export const ngologin = async(req, res)=>{
     try{
         let {phone, password,email} = req.body
-        if(!phone||!password||!email){
+        if(!phone||!password){
             let err = new Error("Complete all details")
             throw err;
         }
-        const user = await ngo.findOne({email:email})
+        const user = await ngo.findOne({phone:phone})
         if(!user){
             let err = new Error("user not found")
             throw err;
         }
-        if(password !== user.password){
+        const match = await compare(password, user.password)
+        if(!match){
             let err = new Error("Incorrect password")
             throw err;
         }
@@ -50,41 +53,46 @@ export const ngologin = async(req, res)=>{
                     {expiresIn: "10h"}
         )
         console.log(token)
-        res.json({token})
+        return res.json({token, user})
     }catch(err){
         console.log(err.message)
+        return res.json({err})
     }
 }
 
 export const getdonations = async(req, res,next)=>{
     try{
-        const donations = donations.find({status:"available"});
-        res.status(200).json({success: true, data: donations});
+        const donations = donation.find({status:"available"});
+        return res.status(200).json({success: true, data: donations});
     }catch(err){
         next(err)
     }
 }
 
-export const requestdonation = async(req, res, next)=>{
-    try{
-        let {donationId} = req.body
-        if(!donationId){
-            let err = new Error("Donation ID is required")
-            throw err
-        }
-        const donation = await donations.findById(donationId)
-        if(!donation){
-            let err = new Error("Donation not found") 
-            throw err 
-        } 
-        if(donation.status !== "available"){ 
-            let err = new Error("Donation is not available")
-            throw err 
-        }
-        donation.status = "requested"
-        await donation.save()
-        res.status(200).json({success: true, message: "Donation requested successfully"})
-    }catch(err){
-        next(err)
-    }
-}
+export const acceptDonation = async (req, res) => {
+  try {
+    const { donationId } = req.body;
+
+    if (!donationId)
+      return res.status(400).json({ message: "Donation ID required" });
+
+    const donation = await donation.findById(donationId);
+
+    if (!donation)
+      return res.status(404).json({ message: "Donation not found" });
+
+    if (donation.status !== "available")
+      return res.status(400).json({ message: "Already accepted" });
+
+    donation.status = "accepted";
+    donation.requestedBy = req.user._id;
+    donation.acceptedAt = new Date();
+
+    await donation.save();
+
+    return res.json({ message: "Donation accepted successfully" });
+
+  } catch (err) {
+    return res.status(500).json({ message: err.message });
+  }
+};

@@ -19,7 +19,10 @@ function DonarLogin() {
       const response = await axios.post("http://localhost:3001/donor/login", data);
       localStorage.setItem("token", response.data.token);
       localStorage.setItem("user", JSON.stringify(response.data.user));
-      navigate("/profile");
+      console.log(response.data.user)
+      localStorage.setItem("role","donor")
+      navigate("/");
+window.location.reload(); // important
   
     } catch (err) {
       console.log(err.message);
