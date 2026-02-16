@@ -1,13 +1,10 @@
 import Donation from "../schema/donationModel.js";
+import User from "../schema/userModel.js"; // assuming you have a User schema for donors and NGOs
 
-
-// CREATE DONATION
+// CREATE DONATION - Donor adds food
 export const createDonation = async (req, res) => {
   try {
-    console.log("inside donation function");
-    
-    const donorId = req.user.id; // from auth middleware
-
+    const donorId = req.user.id; // from authMiddleware
     const imageName = req.file ? req.file.filename : null;
 
     const donation = await Donation.create({
@@ -17,10 +14,16 @@ export const createDonation = async (req, res) => {
       description: req.body.description,
       cookedTime: req.body.cookedTime,
       address: req.body.address,
-      image: imageName
+      image: imageName,
+      status: "available"
     });
-    console.log("document saved ");
-    
+
+    // Notify all NGOs - For now, just a console log
+    const ngos = await User.find({ role: "ngo" });
+    ngos.forEach(ngo => {
+      console.log(`Notification to NGO ${ngo.name}: New donation available - ${donation.foodName}`);
+    });
+
     return res.status(201).json({
       success: true,
       message: "Donation added successfully",
@@ -32,8 +35,7 @@ export const createDonation = async (req, res) => {
   }
 };
 
-
-// GET ALL AVAILABLE DONATIONS
+// GET ALL AVAILABLE DONATIONS - anyone can view
 export const getAllDonations = async (req, res) => {
   try {
     const donations = await Donation.find({ status: "available" })
@@ -45,7 +47,6 @@ export const getAllDonations = async (req, res) => {
     res.status(500).json({ message: error.message });
   }
 };
-
 
 // NGO REQUEST FOOD
 export const requestDonation = async (req, res) => {
@@ -60,16 +61,20 @@ export const requestDonation = async (req, res) => {
       { new: true }
     );
 
-    res.json({ message: "Food requested successfully", donation });
+    res.json({
+      success: true,
+      message: "Food requested successfully",
+      donation
+    });
 
   } catch (error) {
     res.status(500).json({ message: error.message });
   }
 };
 
+// NGO ACCEPT DONATION (confirm pickup)
 export const acceptDonation = async (req, res) => {
   try {
-
     const donation = await Donation.findByIdAndUpdate(
       req.params.id,
       {
@@ -91,9 +96,9 @@ export const acceptDonation = async (req, res) => {
   }
 };
 
+// MARK DONATION AS COMPLETED
 export const completeDonation = async (req, res) => {
   try {
-
     const donation = await Donation.findByIdAndUpdate(
       req.params.id,
       {
@@ -113,4 +118,3 @@ export const completeDonation = async (req, res) => {
     res.status(500).json({ message: error.message });
   }
 };
-

@@ -1,49 +1,50 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
 import "./Home.css";
+
 import bgVideo from "./assets/food-bg.mp4";
 import video2 from "./assets/video2.mp4";
 import video3 from "./assets/video3.mp4";
 import video4 from "./assets/video4.mp4";
 
-
 import {
   FaHandHoldingHeart,
   FaUsers,
-  FaAward,
-  FaPhoneAlt,
-  FaEnvelope,
-  FaFacebookF,
-  FaInstagram,
-  FaTwitter
+  FaAward
 } from "react-icons/fa";
 
 function Home() {
 
+  // React Counter State
+  const [stats, setStats] = useState({
+    donations: 0,
+    lives: 0,
+    years: 0
+  });
+
+  // Smooth Counter Animation
   useEffect(() => {
-    const counters = document.querySelectorAll(".counter");
+    let d = 0, l = 0, y = 0;
 
-    counters.forEach(counter => {
-      const updateCounter = () => {
-        const target = +counter.getAttribute("data-target");
-        const count = +counter.innerText;
-        const increment = target / 100;
+    const interval = setInterval(() => {
+      d = Math.min(d + 5, 500);
+      l = Math.min(l + 10, 1000);
+      y = Math.min(y + 1, 5);
 
-        if (count < target) {
-          counter.innerText = Math.ceil(count + increment);
-          setTimeout(updateCounter, 20);
-        } else {
-          counter.innerText = target + "+";
-        }
-      };
-      updateCounter();
-    });
+      setStats({ donations: d, lives: l, years: y });
+
+      if (d === 500 && l === 1000 && y === 5) {
+        clearInterval(interval);
+      }
+    }, 25);
+
+    return () => clearInterval(interval);
   }, []);
 
   return (
     <>
-
+      <Navbar />
 
       {/* HERO SECTION */}
       <section className="hero">
@@ -110,74 +111,26 @@ function Home() {
 
           <div className="impact-card">
             <FaHandHoldingHeart className="impact-icon" />
-            <h3 className="counter" data-target="500">0</h3>
-            <h4> Successful Donations</h4>
-
+            <h3>{stats.donations}+</h3>
+            <h4>Successful Donations</h4>
           </div>
 
           <div className="impact-card">
             <FaUsers className="impact-icon" />
-            <h3 className="counter" data-target="1000">0</h3>
+            <h3>{stats.lives}+</h3>
             <h4>Lives Impacted</h4>
           </div>
 
           <div className="impact-card">
             <FaAward className="impact-icon" />
-            <h3 className="counter" data-target="5">0</h3>
+            <h3>{stats.years}+</h3>
             <h4>Years of Excellence</h4>
           </div>
 
         </div>
       </section>
-    <footer className="footer">
-      <div className="footer-container">
 
-        {/* Brand Section */}
-        <div className="footer-section">
-          <h3>Food Connect</h3>
-          <p className="footer-tagline">
-            Reducing Food Waste, Feeding Lives
-          </p>
-          <p>
-            Food Connect connects resturents, event organizers, and food donors with NGOs and people in need to reduce food waste and fight hunger.
-          </p>
-        </div>
-
-        {/* About Section */}
-        <div className="footer-section">
-          <h4>About</h4>
-          <p>
-           Food Connect simplifies surplus food donation and distribution.It ensures food reaches the right people quickly, safely, and efficiently-reducing waste and feeding communities.
-          </p>
-        </div>
-
-        {/* Contact Section */}
-        <div className="footer-section">
-          <h4>Contact</h4>
-          <p><FaEnvelope /> support@foodconnect.com</p>
-         <p><FaPhoneAlt /> +91 8897416158</p>
-          <div className="social-icons">
-          <FaFacebookF />
-          <FaInstagram />
-          <FaTwitter />
-        </div>
-        </div>
-
-        {/* Quick Links */}
-        <div className="footer-section">
-          <h4>Quick Links</h4>
-          <p>Donate Food</p>
-          <p>Request Food</p>
-      
-        </div>
-
-      </div>
-
-      {/* Bottom Section */}
-      <div className="footer-bottom">
-        © {new Date().getFullYear()} Food Connect | Reduce Hunger Together ❤️
-      </div>
-    </footer>
+      <Footer />
     </>
   );
 }
