@@ -4,12 +4,12 @@ import donation from "../schema/donationModel.js";
 export const createDonation = async (req, res) => {
   try {
     console.log("inside donation function");
+    console.log(req.userId)
+    const donorId = req.userId; 
     
-    const donorId = req.user.id; // from auth middleware
-
     const imageName = req.file ? req.file.filename : null;
 
-    const donation = new donation({
+    const obj = new donation({
       donor: donorId,
       foodName: req.body.foodName,
       quantity: req.body.quantity,
@@ -18,7 +18,7 @@ export const createDonation = async (req, res) => {
       address: req.body.address,
       image: imageName
     });
-    await donation.save()
+    await obj.save()
     console.log("document saved ");
     
     return res.status(201).json({
