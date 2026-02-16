@@ -1,6 +1,7 @@
 import donation from "../schema/donationModel.js";
 import donor from "../schema/donorModel.js";
 import jwt from 'jsonwebtoken'
+import {hash, compare} from 'bcrypt'
 
 export const registerDonor = async(req,res)=>{
     console.log("Inside donor registration")
@@ -13,17 +14,17 @@ export const registerDonor = async(req,res)=>{
     let existeduser = await donor.findOne({email: email})
     console.log(existeduser)
     if(existeduser){
-        let err = new Error("user exists")
+        let err = new Error("user exists, please login")
         throw err;
     }
-    
-        let user = new donor({phone, name, email, password})
-        let result = await user.save()
-        const token = jwt.sign(
-            {_id: result._id, role: "donor"},
-            process.env.JWT_SECRET,
-            {expiresIn: "10h"}
-        )
+    let hashpwd = hash(password, 10)
+    let user = new donor({phone, name, email, password:hashpwd})
+    let result = await user.save()
+    const token = jwt.sign(
+        {_id: result._id, role: "donor"},
+        process.env.JWT_SECRET,
+        {expiresIn: "10h"}
+    )
         console.log(result, token)
         return res.json({token, user})   
     }
@@ -49,7 +50,8 @@ export const donorlogin = async(req, res, next)=>{
         }
         // console.log(`${phone}  ${password}  ${email}`)
         // let {name, email, password, phone, ...otherdetails} = user
-        if(password !== user.password || phone !== user.phone || email!==user.email){
+        const match = await compare(password, user.password)
+        if(!match || phone !== user.phone || email!==user.email){
             let err = new Error("Incorrect phone or password")
             throw err;
         }
@@ -83,3 +85,4 @@ export const donatefood = async(req, res)=>{
         console.log(err.message)
     }
 }
+
