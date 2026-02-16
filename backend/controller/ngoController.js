@@ -12,7 +12,7 @@ export const registerNgo = async(req,res)=>{
         let err = new Error("Complete all details")
         throw err;
     }
-    let hashpwd = hash(password, 10);
+    let hashpwd =await hash(password, 10);
         let obj = new ngo({organizationName, phone, password:hashpwd,email, address,registrationNumber})
         let result = await obj.save()
         const token = jwt.sign(

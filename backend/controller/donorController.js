@@ -17,7 +17,7 @@ export const registerDonor = async(req,res)=>{
         let err = new Error("user exists, please login")
         throw err;
     }
-    let hashpwd = hash(password, 10)
+    let hashpwd = await hash(password, 10)
     let user = new donor({phone, name, email, password:hashpwd})
     let result = await user.save()
     const token = jwt.sign(
@@ -51,8 +51,9 @@ export const donorlogin = async(req, res, next)=>{
         // console.log(`${phone}  ${password}  ${email}`)
         // let {name, email, password, phone, ...otherdetails} = user
         const match = await compare(password, user.password)
-        if(!match || phone !== user.phone || email!==user.email){
-            let err = new Error("Incorrect phone or password")
+        console.log(match)
+        if(!match){
+            let err = new Error("Incorrect password")
             throw err;
         }
         const token = jwt.sign(
@@ -87,3 +88,6 @@ export const donatefood = async(req, res)=>{
     }
 }
 
+// export const deletuser = async(req, res){
+//     // 
+// }
