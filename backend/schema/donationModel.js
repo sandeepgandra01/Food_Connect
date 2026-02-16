@@ -3,20 +3,24 @@ import { Schema, model } from "mongoose";
 import mongoose from "mongoose";
 
 const foodDonationSchema = new Schema({
-  donor: { type: mongoose.Schema.Types.ObjectId, ref: "donor", required: true },
+  donor: { type: mongoose.Schema.Types.ObjectId, ref: "user", required: true },
   foodName: { type: String, required: true },
-  quantity: { type: Number, required: true },
-  unit: { type: String, required: true }, 
+  quantity: { type: String, required: true }, 
   description: { type: String },
-  cookedTime: { type: Date, required: true },
+  cookedTime: { type: String, required: true },
   address: { type:String, required: true},
+  image: {
+  type: String,
+  required: false,
+},
   status: { 
     type: String, 
     enum: ["available", "requested", "completed"], 
     default: "available" 
   },
 
-  requestedBy: { type: mongoose.Schema.Types.ObjectId, ref: "ngo" },
+
+  requestedBy: { type: mongoose.Schema.Types.ObjectId, ref: "user" },
   requestedAt: { type: Date },
   pickupTime: { type: Date },
 

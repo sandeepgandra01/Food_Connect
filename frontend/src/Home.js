@@ -7,7 +7,7 @@ import bgVideo from "./assets/food-bg.mp4"; // import video
 function Home() {
   return (
     <>
-      <Navbar />
+
 
       {/* HERO SECTION */}
       <section className="hero">

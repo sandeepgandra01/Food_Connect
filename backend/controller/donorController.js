@@ -70,6 +70,7 @@ export const donorlogin = async(req, res, next)=>{
 
 export const donatefood = async(req, res)=>{
     try{
+        console.log("inside donation fuction")
         let {name,phone,address, quantity, expirytime, description, image, status} = req.body
         if(!name||!phone||!address||!quantity||!expirytime||!description||!status){
             const err = new Error("Incomplete details")
@@ -77,9 +78,10 @@ export const donatefood = async(req, res)=>{
         }
         let obj = new donation({name,phone,address, quantity, expirytime, description, image, status})
         const result = await obj.save();
-        res.json({"message":"sucess"})
+        console.log("after saving document")
+        return res.json({"message":"sucess"})
     }catch(err){
-        res.json({"message":err.message})
         console.log(err.message)
+        return res.json({"message":err.message})
     }
 }

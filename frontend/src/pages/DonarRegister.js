@@ -28,7 +28,9 @@ function DonarRegister() {
       localStorage.setItem("token", response.data.token);
       localStorage.setItem("user", JSON.stringify(response.data.user));
       // alert("Registration Successful!");
-      navigate("/profile");
+      navigate("/");
+window.location.reload(); // important
+
     } catch (err) {
       console.log(err.message);
     }
