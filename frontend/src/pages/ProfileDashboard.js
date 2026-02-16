@@ -7,7 +7,7 @@ function ProfileDashboard() {
   const navigate = useNavigate();
   const token = localStorage.getItem("token");
   const user = JSON.parse(localStorage.getItem("user"));
-
+  console.log(user)
 
   if (!token) {
     return (

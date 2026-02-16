@@ -25,7 +25,7 @@ export const registerDonor = async(req,res)=>{
         process.env.JWT_SECRET,
         {expiresIn: "10h"}
     )
-        console.log(result, token)
+        console.log(token)
         return res.json({token, user})   
     }
     catch(err){
@@ -62,7 +62,6 @@ export const donorlogin = async(req, res, next)=>{
         )
         console.log("Login successful")
         return res.json({token, user})
-        console.log("After response")
         
     }catch(err){
         console.log(err.message)
