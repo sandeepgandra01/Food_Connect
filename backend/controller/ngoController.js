@@ -6,28 +6,39 @@ import { hash, compare } from "bcrypt";
 
 
 export const registerNgo = async(req,res)=>{
-    try{
-        let {organizationName, phone, password,email, address,registrationNumber} = req.body
-    if(!phone||!organizationName||!password||!email||!address||!registrationNumber){
-        let err = new Error("Complete all details")
-        throw err;
+  try{
+    let {name, phone, password, email, address, registrationNumber} = req.body;
+
+    if(!phone||!name||!password||!email||!address||!registrationNumber){
+        return res.status(400).json({message:"Complete all details"});
     }
-    let hashpwd =await hash(password, 10);
-        let obj = new ngo({organizationName, phone, password:hashpwd,email, address,registrationNumber})
-        let result = await obj.save()
-        const token = jwt.sign(
-                    {_id: result._id, role: "ngo"},
-                    process.env.JWT_SECRET,
-                    {expiresIn: "10h"}
-                )
-        console.log(result, token)
-        res.json({token})
-                
-    }
-    catch(err){
-        console.log(err.message)
-    }
+
+    let hashpwd = await hash(password, 10);
+
+    let obj = new ngo({
+        name,
+        phone,
+        password:hashpwd,
+        email,
+        address,
+        registrationNumber
+    });
+
+    let result = await obj.save();
+
+    const token = jwt.sign(
+        {_id: result._id, role: "ngo"},
+        process.env.JWT_SECRET,
+        {expiresIn: "10h"}
+    );
+    console.log(result)
+    return res.json({token, user: result, role:"ngo"});
+
+  } catch(err){
+    return res.status(400).json({message: err.message});
+  }
 }
+
 
 
 export const ngologin = async(req, res)=>{
@@ -53,7 +64,7 @@ export const ngologin = async(req, res)=>{
                     {expiresIn: "10h"}
         )
         console.log(token)
-        return res.json({token, user})
+        return res.json({token, user, role:"ngo"})
     }catch(err){
         console.log(err.message)
         return res.json({err})

@@ -1,5 +1,4 @@
-import Donation from "../schema/donationModel.js";
-
+import donation from "../schema/donationModel.js";
 
 // CREATE DONATION
 export const createDonation = async (req, res) => {
@@ -10,7 +9,7 @@ export const createDonation = async (req, res) => {
 
     const imageName = req.file ? req.file.filename : null;
 
-    const donation = await Donation.create({
+    const donation = new donation({
       donor: donorId,
       foodName: req.body.foodName,
       quantity: req.body.quantity,
@@ -19,6 +18,7 @@ export const createDonation = async (req, res) => {
       address: req.body.address,
       image: imageName
     });
+    await donation.save()
     console.log("document saved ");
     
     return res.status(201).json({

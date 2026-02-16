@@ -8,7 +8,7 @@ ngorouter.post("/register", registerNgo)
 
 ngorouter.post("/login", ngologin)
 
-ngorouter.get('donations', authMiddleware, allowNGO, getdonations)
+ngorouter.get('/donations', authMiddleware, allowNGO, getdonations)
 
 ngorouter.post("/donation", authMiddleware, allowNGO, acceptDonation)
 

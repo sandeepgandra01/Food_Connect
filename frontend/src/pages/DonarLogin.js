@@ -20,8 +20,9 @@ function DonarLogin() {
       localStorage.setItem("token", response.data.token);
       localStorage.setItem("user", JSON.stringify(response.data.user));
       console.log(response.data.user)
-      localStorage.setItem("role","donor")
-      navigate("/");
+      localStorage.setItem("role",response.data.role)
+      console.log(response.data.role)
+      navigate("/profile");
 window.location.reload(); // important
   
     } catch (err) {

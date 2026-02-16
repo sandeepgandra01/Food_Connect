@@ -26,7 +26,7 @@ export const registerDonor = async(req,res)=>{
         {expiresIn: "10h"}
     )
         console.log(token)
-        return res.json({token, user})   
+        return res.json({token, user, role: "donor"})   
     }
     catch(err){
         console.log(err.message)
@@ -62,7 +62,7 @@ export const donorlogin = async(req, res, next)=>{
             {expiresIn: "10h"}
         )
         console.log("Login successful")
-        return res.json({token, user})
+        return res.json({token, user, role: "donor"})
         
     }catch(err){
         console.log(err.message)

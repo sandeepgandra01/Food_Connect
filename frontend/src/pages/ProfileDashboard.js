@@ -7,7 +7,8 @@ function ProfileDashboard() {
   const navigate = useNavigate();
   const token = localStorage.getItem("token");
   const user = JSON.parse(localStorage.getItem("user"));
-  console.log(user)
+  const role = localStorage.getItem("role")
+  console.log("Inside dashboard", user, role)
 
   if (!token) {
     return (
@@ -29,7 +30,7 @@ function ProfileDashboard() {
       {/* Welcome Section */}
       <div className="dashboard-header">
         <h1>Welcome👋</h1>
-        <p>You are logged in as <strong>{user.role}</strong></p>
+        <p>You are logged in as <strong>{role}</strong></p>
       </div>
 
       {/* Profile Card */}
@@ -37,13 +38,13 @@ function ProfileDashboard() {
         <h3>👤 Profile Information</h3>
         <p><strong>Name:</strong> {user.name}</p>
         <p><strong>Email:</strong> {user.email}</p>
-        <p><strong>Role:</strong> {user.role}</p>
+        <p><strong>Role:</strong> {role}</p>
       </div>
 
       {/* Role Based Actions */}
       <div className="dashboard-actions">
 
-        {user.role === "donor" && (
+        {role === "donor" && (
           <>
             <button className="dashboard-btn">
               ➕ Add Food Donation
@@ -55,7 +56,7 @@ function ProfileDashboard() {
           </>
         )}
 
-        {user.role === "ngo" && (
+        {role === "ngo" && (
           <>
             <button className="dashboard-btn">
               📦 View Available Donations
