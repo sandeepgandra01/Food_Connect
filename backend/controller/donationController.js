@@ -66,3 +66,51 @@ export const requestDonation = async (req, res) => {
     res.status(500).json({ message: error.message });
   }
 };
+
+export const acceptDonation = async (req, res) => {
+  try {
+
+    const donation = await Donation.findByIdAndUpdate(
+      req.params.id,
+      {
+        status: "accepted",
+        acceptedBy: req.user.id,
+        acceptedAt: new Date()
+      },
+      { new: true }
+    );
+
+    res.json({
+      success: true,
+      message: "Pickup confirmed by NGO",
+      donation
+    });
+
+  } catch (error) {
+    res.status(500).json({ message: error.message });
+  }
+};
+
+export const completeDonation = async (req, res) => {
+  try {
+
+    const donation = await Donation.findByIdAndUpdate(
+      req.params.id,
+      {
+        status: "completed",
+        pickupTime: new Date()
+      },
+      { new: true }
+    );
+
+    res.json({
+      success: true,
+      message: "Food picked up successfully",
+      donation
+    });
+
+  } catch (error) {
+    res.status(500).json({ message: error.message });
+  }
+};
+
