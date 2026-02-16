@@ -7,6 +7,7 @@ import video2 from "./assets/video2.mp4";
 import video3 from "./assets/video3.mp4";
 import video4 from "./assets/video4.mp4";
 
+
 import {
   FaHandHoldingHeart,
   FaUsers,
@@ -110,41 +111,73 @@ function Home() {
           <div className="impact-card">
             <FaHandHoldingHeart className="impact-icon" />
             <h3 className="counter" data-target="500">0</h3>
-            <p>Successful Donations</p>
+            <h4> Successful Donations</h4>
+
           </div>
 
           <div className="impact-card">
             <FaUsers className="impact-icon" />
             <h3 className="counter" data-target="1000">0</h3>
-            <p>Lives Impacted</p>
+            <h4>Lives Impacted</h4>
           </div>
 
           <div className="impact-card">
             <FaAward className="impact-icon" />
             <h3 className="counter" data-target="5">0</h3>
-            <p>Years of Excellence</p>
+            <h4>Years of Excellence</h4>
           </div>
 
         </div>
       </section>
+    <footer className="footer">
+      <div className="footer-container">
 
-      {/* CONTACT SECTION */}
-      <section className="contact">
-        <h2>Contact Us</h2>
-
-        <div className="contact-details">
-          <p><FaPhoneAlt /> +91 9876543210</p>
-          <p><FaEnvelope /> support@foodconnect.com</p>
+        {/* Brand Section */}
+        <div className="footer-section">
+          <h3>Food Connect</h3>
+          <p className="footer-tagline">
+            Reducing Food Waste, Feeding Lives
+          </p>
+          <p>
+            Food Connect connects resturents, event organizers, and food donors with NGOs and people in need to reduce food waste and fight hunger.
+          </p>
         </div>
 
-        <div className="social-icons">
+        {/* About Section */}
+        <div className="footer-section">
+          <h4>About</h4>
+          <p>
+           Food Connect simplifies surplus food donation and distribution.It ensures food reaches the right people quickly, safely, and efficiently-reducing waste and feeding communities.
+          </p>
+        </div>
+
+        {/* Contact Section */}
+        <div className="footer-section">
+          <h4>Contact</h4>
+          <p><FaEnvelope /> support@foodconnect.com</p>
+         <p><FaPhoneAlt /> +91 8897416158</p>
+          <div className="social-icons">
           <FaFacebookF />
           <FaInstagram />
           <FaTwitter />
         </div>
-      </section>
+        </div>
 
-      <Footer />
+        {/* Quick Links */}
+        <div className="footer-section">
+          <h4>Quick Links</h4>
+          <p>Donate Food</p>
+          <p>Request Food</p>
+      
+        </div>
+
+      </div>
+
+      {/* Bottom Section */}
+      <div className="footer-bottom">
+        © {new Date().getFullYear()} Food Connect | Reduce Hunger Together ❤️
+      </div>
+    </footer>
     </>
   );
 }
