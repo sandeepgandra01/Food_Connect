@@ -1,17 +1,33 @@
 import React, { useState, useRef, useEffect } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import "./navbar.css";
 
 function Navbar() {
+
+  const navigate = useNavigate();
+
   const [loginOpen, setLoginOpen] = useState(false);
   const [registerOpen, setRegisterOpen] = useState(false);
+  const [user, setUser] = useState(null);
 
   const loginRef = useRef();
   const registerRef = useRef();
 
+  // Get user from localStorage
+  useEffect(() => {
+  const storedUser = localStorage.getItem("user");
+
+  if (storedUser && storedUser !== "undefined") {
+    setUser(JSON.parse(storedUser));
+  } else {
+    setUser(null);
+  }
+}, []);
+
+
   // Close dropdown when clicking outside
   useEffect(() => {
-    function handleClickOutside(event) {
+    function handleClickOutside(event) {  
       if (loginRef.current && !loginRef.current.contains(event.target)) {
         setLoginOpen(false);
       }
@@ -26,43 +42,88 @@ function Navbar() {
     };
   }, []);
 
+  // Logout function
+  const handleLogout = () => {
+    localStorage.clear();
+    navigate("/");
+    window.location.reload();
+  };
+
   return (
     <nav className="navbar">
-      <div className="logo">
-  <Link to="/" className="logo-link">Food Connect</Link>
-</div>
 
+      {/* Logo */}
+      <div className="logo">
+        <Link to="/" className="logo-link">Food Connect</Link>
+      </div>
 
       <ul className="nav-links">
-        
 
-        {/* Login Button */}
-        <li className="dropdown" ref={loginRef}>
-          <button onClick={() => setLoginOpen(!loginOpen)} className="nav-btn">
-            Login ▾
-          </button>
+        {/* NOT LOGGED IN */}
+        {!user && (
+          <>
+            {/* Login */}
+            <li className="dropdown" ref={loginRef}>
+              <button onClick={() => setLoginOpen(!loginOpen)} className="nav-btn">
+                Login ▾
+              </button>
 
-          {loginOpen && (
-            <ul className="dropdown-menu">
-              <li><Link to="/donor-login">Donor Login</Link></li>
-              <li><Link to="/ngo-login">NGO Login</Link></li>
-            </ul>
-          )}
-        </li>
+              {loginOpen && (
+                <ul className="dropdown-menu">
+                  <li><Link to="/donor-login">Donor Login</Link></li>
+                  <li><Link to="/ngo-login">NGO Login</Link></li>
+                </ul>
+              )}
+            </li>
 
-        {/* Register Button */}
-        <li className="dropdown" ref={registerRef}>
-          <button onClick={() => setRegisterOpen(!registerOpen)} className="nav-btn register-btn">
-            Register ▾
-          </button>
+            {/* Register */}
+            <li className="dropdown" ref={registerRef}>
+              <button
+                onClick={() => setRegisterOpen(!registerOpen)}
+                className="nav-btn register-btn"
+              >
+                Register ▾
+              </button>
 
-          {registerOpen && (
-            <ul className="dropdown-menu">
-              <li><Link to="/donor-register">Donor Register</Link></li>
-              <li><Link to="/ngo-register">NGO Register</Link></li>
-            </ul>
-          )}
-        </li>
+              {registerOpen && (
+                <ul className="dropdown-menu">
+                  <li><Link to="/donor-register">Donor Register</Link></li>
+                  <li><Link to="/ngo-register">NGO Register</Link></li>
+                </ul>
+              )}
+            </li>
+          </>
+        )}
+
+        {/* LOGGED IN */}
+        {user && (
+          <>
+            <li>
+              <button
+                className="nav-btn"
+                onClick={() => navigate("/add-donation")}
+              >
+                ➕ Add Donation
+              </button>
+            </li>
+
+            <li className="dropdown">
+              <button className="nav-btn">
+                👤 {user.name} ▾
+              </button>
+
+              <ul className="dropdown-menu">
+                <li>
+                  <a onClick={() => navigate("/profile")}>Profile</a>
+                </li>
+                <li>
+                  <a onClick={handleLogout}>Logout</a>
+                </li>
+              </ul>
+            </li>
+          </>
+        )}
+
       </ul>
     </nav>
   );

@@ -8,6 +8,7 @@ import NgoLogin from './pages/NgoLogin.js';
 import DonarRegister from './pages/DonarRegister.js';
 import NgoRegister from './pages/NgoRegister.js';
 import ProfileDashboard from './pages/ProfileDashboard.js';
+import AddDonation from './pages/AddDonation.js';
 
 function App() {
   return (
@@ -18,8 +19,9 @@ function App() {
         <Route path="/donor-login" element={<DonarLogin></DonarLogin>} />
         <Route path="/ngo-login" element={<NgoLogin></NgoLogin>} />
         <Route path="/donor-register" element={<DonarRegister></DonarRegister>} />
-        <Route path="/ngo-register" element={<NgoRegister></NgoRegister>} />  
+        <Route path="/ngo-register" element={<NgoRegister></NgoRegister>} />
         <Route path="/profile" element={<ProfileDashboard></ProfileDashboard>} />  
+        <Route path="/add-donation" element={<AddDonation></AddDonation>} />
       </Routes>
     </>
   );

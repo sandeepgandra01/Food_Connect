@@ -1,50 +1,77 @@
-import React from "react";
+import React, { useEffect } from "react";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
 import "./Home.css";
-import bgVideo from "./assets/food-bg.mp4"; // import video
+import bgVideo from "./assets/food-bg.mp4";
 import video2 from "./assets/video2.mp4";
 import video3 from "./assets/video3.mp4";
 import video4 from "./assets/video4.mp4";
 
+import {
+  FaHandHoldingHeart,
+  FaUsers,
+  FaAward,
+  FaPhoneAlt,
+  FaEnvelope,
+  FaFacebookF,
+  FaInstagram,
+  FaTwitter
+} from "react-icons/fa";
 
 function Home() {
+
+  useEffect(() => {
+    const counters = document.querySelectorAll(".counter");
+
+    counters.forEach(counter => {
+      const updateCounter = () => {
+        const target = +counter.getAttribute("data-target");
+        const count = +counter.innerText;
+        const increment = target / 100;
+
+        if (count < target) {
+          counter.innerText = Math.ceil(count + increment);
+          setTimeout(updateCounter, 20);
+        } else {
+          counter.innerText = target + "+";
+        }
+      };
+      updateCounter();
+    });
+  }, []);
+
   return (
     <>
-      <Navbar />
+
 
       {/* HERO SECTION */}
       <section className="hero">
-
-        {/* Background Video */}
         <video autoPlay loop muted playsInline className="hero-video">
           <source src={bgVideo} type="video/mp4" />
         </video>
 
-        {/* Dark Overlay */}
         <div className="hero-overlay"></div>
 
-        {/* Content */}
         <div className="hero-content">
           <h1>Reduce Food Waste. Feed Lives.</h1>
-          <h3> <u>From excess to impact.</u></h3>
+          <h3><u>From excess to impact.</u></h3>
           <p>
-            Join us in connecting surplus food with those in need. Together, we can create a world where no plate goes to waste and every meal makes a difference.
+            Join us in connecting surplus food with those in need. Together,
+            we can create a world where no plate goes to waste and every meal makes a difference.
           </p>
-          
         </div>
-
       </section>
 
-      {/* HUNGER QUOTES SECTION */}
+      {/* QUOTES SECTION */}
       <section className="quotes-section">
         <h2>Together, We Can End Hunger</h2>
 
         <div className="quotes-container">
+
           <div className="quote-card">
-           <video autoPlay loop muted playsInline className="quote-video">
-          <source src={video2} type="video/mp4" />
-        </video>
+            <video autoPlay loop muted playsInline className="quote-video">
+              <source src={video2} type="video/mp4" />
+            </video>
             <div className="quote-overlay">
               <p>“Hunger is not a problem. It is an obscenity.”</p>
               <span>— Anne Frank</span>
@@ -53,8 +80,8 @@ function Home() {
 
           <div className="quote-card">
             <video autoPlay loop muted playsInline className="quote-video">
-          <source src={video3} type="video/mp4" />
-        </video>
+              <source src={video3} type="video/mp4" />
+            </video>
             <div className="quote-overlay">
               <p>“There is enough food in the world for everyone.”</p>
               <span>— Josette Sheeran</span>
@@ -63,13 +90,57 @@ function Home() {
 
           <div className="quote-card">
             <video autoPlay loop muted playsInline className="quote-video">
-          <source src={video4} type="video/mp4" />
-        </video>
+              <source src={video4} type="video/mp4" />
+            </video>
             <div className="quote-overlay">
               <p>“Ending hunger is a choice we can make.”</p>
               <span>— Nelson Mandela</span>
             </div>
           </div>
+
+        </div>
+      </section>
+
+      {/* IMPACT SECTION */}
+      <section className="impact">
+        <h2>Our Impact</h2>
+
+        <div className="impact-stats">
+
+          <div className="impact-card">
+            <FaHandHoldingHeart className="impact-icon" />
+            <h3 className="counter" data-target="500">0</h3>
+            <p>Successful Donations</p>
+          </div>
+
+          <div className="impact-card">
+            <FaUsers className="impact-icon" />
+            <h3 className="counter" data-target="1000">0</h3>
+            <p>Lives Impacted</p>
+          </div>
+
+          <div className="impact-card">
+            <FaAward className="impact-icon" />
+            <h3 className="counter" data-target="5">0</h3>
+            <p>Years of Excellence</p>
+          </div>
+
+        </div>
+      </section>
+
+      {/* CONTACT SECTION */}
+      <section className="contact">
+        <h2>Contact Us</h2>
+
+        <div className="contact-details">
+          <p><FaPhoneAlt /> +91 9876543210</p>
+          <p><FaEnvelope /> support@foodconnect.com</p>
+        </div>
+
+        <div className="social-icons">
+          <FaFacebookF />
+          <FaInstagram />
+          <FaTwitter />
         </div>
       </section>
 
