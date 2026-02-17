@@ -46,7 +46,7 @@ function ProfileDashboard() {
 
         {role === "donor" && (
           <>
-            <button className="dashboard-btn">
+            <button className="dashboard-btn" onClick={()=>navigate('/add-donation')}>
               ➕ Add Food Donation
             </button>
 

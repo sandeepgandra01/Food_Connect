@@ -66,7 +66,7 @@ export const donorlogin = async(req, res, next)=>{
         
     }catch(err){
         console.log(err.message)
-        return res.json({"message":err.message})
+        return res.status(401).json({"message":err.message})
     }
 }
 
@@ -84,7 +84,7 @@ export const donatefood = async(req, res)=>{
         return res.json({"message":"sucess"})
     }catch(err){
         console.log(err.message)
-        return res.json({"message":err.message})
+        return res.status(401).json({"message":err.message})
     }
 }
 
