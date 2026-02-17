@@ -20,6 +20,7 @@ export const createDonation = async (req, res) => {
       image: imageName
     });
     await obj.save()
+    console.log("donation saved");
     // await donor.updateOne({_id:donorId}, [{$set:{
     //   "$totalQuantityDonated": {$add:["$totalQuantityDonated", obj.quantity]}
     // }}])
@@ -30,7 +31,7 @@ export const createDonation = async (req, res) => {
       totalQuantityDonated: req.body.quantity,
       totalDonations: 1
     }},{ new: true });
-    console.log("document saved ");
+    console.log("donor updated");
     
     return res.status(201).json({
       success: true,
