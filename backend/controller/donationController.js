@@ -81,28 +81,28 @@ export const requestDonation = async (req, res) => {
 };
 
 // NGO ACCEPT DONATION (confirm pickup)
-export const acceptDonation = async (req, res) => {
-  try {
-    const donation = await Donation.findByIdAndUpdate(
-      req.params.id,
-      {
-        status: "accepted",
-        acceptedBy: req.user.id,
-        acceptedAt: new Date()
-      },
-      { new: true }
-    );
+// export const acceptDonation = async (req, res) => {
+//   try {
+//     const donation = await Donation.findByIdAndUpdate(
+//       req.params.id,
+//       {
+//         status: "accepted",
+//         acceptedBy: req.user.id,
+//         acceptedAt: new Date()
+//       },
+//       { new: true }
+//     );
 
-    res.json({
-      success: true,
-      message: "Pickup confirmed by NGO",
-      donation
-    });
+//     res.json({
+//       success: true,
+//       message: "Pickup confirmed by NGO",
+//       donation
+//     });
 
-  } catch (error) {
-    res.status(500).json({ message: error.message });
-  }
-};
+//   } catch (error) {
+//     res.status(500).json({ message: error.message });
+//   }
+// };
 
 // MARK DONATION AS COMPLETED
 export const completeDonation = async (req, res) => {
