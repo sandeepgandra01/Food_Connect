@@ -44,8 +44,7 @@ export const createDonation = async (req, res) => {
   }
 };
 
-
-// GET ALL AVAILABLE DONATIONS
+// GET ALL AVAILABLE DONATIONS - anyone can view
 export const getAllDonations = async (req, res) => {
   try {
     const donations = await donation.find({ status: "available" })
@@ -57,7 +56,6 @@ export const getAllDonations = async (req, res) => {
     res.status(500).json({ message: error.message });
   }
 };
-
 
 // NGO REQUEST FOOD
 export const requestDonation = async (req, res) => {
@@ -72,7 +70,58 @@ export const requestDonation = async (req, res) => {
       { new: true }
     );
 
-    res.json({ message: "Food requested successfully", donation });
+    res.json({
+      success: true,
+      message: "Food requested successfully",
+      donation
+    });
+
+  } catch (error) {
+    res.status(500).json({ message: error.message });
+  }
+};
+
+// NGO ACCEPT DONATION (confirm pickup)
+export const acceptDonation = async (req, res) => {
+  try {
+    const donation = await Donation.findByIdAndUpdate(
+      req.params.id,
+      {
+        status: "accepted",
+        acceptedBy: req.user.id,
+        acceptedAt: new Date()
+      },
+      { new: true }
+    );
+
+    res.json({
+      success: true,
+      message: "Pickup confirmed by NGO",
+      donation
+    });
+
+  } catch (error) {
+    res.status(500).json({ message: error.message });
+  }
+};
+
+// MARK DONATION AS COMPLETED
+export const completeDonation = async (req, res) => {
+  try {
+    const donation = await Donation.findByIdAndUpdate(
+      req.params.id,
+      {
+        status: "completed",
+        pickupTime: new Date()
+      },
+      { new: true }
+    );
+
+    res.json({
+      success: true,
+      message: "Food picked up successfully",
+      donation
+    });
 
   } catch (error) {
     res.status(500).json({ message: error.message });

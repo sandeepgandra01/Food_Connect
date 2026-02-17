@@ -17,6 +17,10 @@ function DonarLogin() {
 
     try {
       const response = await axios.post("http://localhost:3001/donor/login", data);
+      if(response.status===401){
+        const err = new Error("Incorrect email or password")
+        throw err
+      }
       localStorage.setItem("token", response.data.token);
       localStorage.setItem("user", JSON.stringify(response.data.user));
       console.log(response.data.user)
@@ -27,6 +31,8 @@ window.location.reload(); // important
   
     } catch (err) {
       console.log(err.message);
+      alert("Incorrect email or password")
+      navigate('/donor-login')
     }
   }
 
