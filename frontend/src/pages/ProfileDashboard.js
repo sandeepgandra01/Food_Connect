@@ -1,6 +1,7 @@
 import React from "react";
 import { useNavigate } from "react-router-dom";
 import "./dashboard.css";
+import GetDonations from "./Getdonations.js";
 
 function ProfileDashboard() {
 
@@ -24,6 +25,7 @@ function ProfileDashboard() {
     window.location.reload();
   };
 
+
   return (
     <div className="dashboard-container">
 
@@ -31,6 +33,7 @@ function ProfileDashboard() {
       <div className="dashboard-header">
         <h1>Welcome👋</h1>
         <p>You are logged in as <strong>{role}</strong></p>
+        
       </div>
 
       {/* Profile Card */}
@@ -46,11 +49,12 @@ function ProfileDashboard() {
 
         {role === "donor" && (
           <>
-            <button className="dashboard-btn">
+          <h3>You have donated {user.totalQuantityDonated} kgs</h3>
+            <button className="dashboard-btn" onClick={()=>navigate('/add-donation')}>
               ➕ Add Food Donation
             </button>
 
-            <button className="dashboard-btn">
+            <button className="dashboard-btn" onClick={()=>{navigate('/my-donations')}}>
               📋 View My Donations
             </button>
           </>
@@ -58,12 +62,12 @@ function ProfileDashboard() {
 
         {role === "ngo" && (
           <>
-            <button className="dashboard-btn">
+            <button className="dashboard-btn" onClick={()=>navigate("/all-donations")}>
               📦 View Available Donations
             </button>
 
-            <button className="dashboard-btn">
-              🤝 Accept Donation
+            <button className="dashboard-btn" onClick={()=>navigate('')}>
+              🤝 Accepted Donation
             </button>
           </>
         )}

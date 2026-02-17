@@ -9,6 +9,8 @@ import DonarRegister from './pages/DonarRegister.js';
 import NgoRegister from './pages/NgoRegister.js';
 import ProfileDashboard from './pages/ProfileDashboard.js';
 import AddDonation from './pages/AddDonation.js';
+import GetDonations from './pages/Getdonations.js';
+import Viewdonations from './pages/Viewdonations.js';
 
 function App() {
   return (
@@ -22,6 +24,8 @@ function App() {
         <Route path="/ngo-register" element={<NgoRegister></NgoRegister>} />
         <Route path="/profile" element={<ProfileDashboard></ProfileDashboard>} />  
         <Route path="/add-donation" element={<AddDonation></AddDonation>} />
+        <Route path='/my-donations' element={<GetDonations/>}/>
+        <Route path='/all-donations' element={<Viewdonations/>}/>
       </Routes>
     </>
   );
