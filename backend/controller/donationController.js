@@ -1,12 +1,16 @@
 import donation from "../schema/donationModel.js";
+import donor from "../schema/donorModel.js"
 
 // CREATE DONATION
 export const createDonation = async (req, res) => {
   try {
-    const donorId = req.user.id; // from authMiddleware
+    console.log("inside donation function");
+    console.log(req.userId)
+    const donorId = req.userId; 
+    
     const imageName = req.file ? req.file.filename : null;
 
-    const donation = new donation({
+    const obj = new donation({
       donor: donorId,
       foodName: req.body.foodName,
       quantity: req.body.quantity,
@@ -15,7 +19,17 @@ export const createDonation = async (req, res) => {
       address: req.body.address,
       image: imageName
     });
-    await donation.save()
+    await obj.save()
+    // await donor.updateOne({_id:donorId}, [{$set:{
+    //   "$totalQuantityDonated": {$add:["$totalQuantityDonated", obj.quantity]}
+    // }}])
+    await donor.findByIdAndUpdate(
+    donorId,
+    {
+      $inc: {
+      totalQuantityDonated: req.body.quantity,
+      totalDonations: 1
+    }},{ new: true });
     console.log("document saved ");
     
     return res.status(201).json({
@@ -32,7 +46,7 @@ export const createDonation = async (req, res) => {
 // GET ALL AVAILABLE DONATIONS - anyone can view
 export const getAllDonations = async (req, res) => {
   try {
-    const donations = await Donation.find({ status: "available" })
+    const donations = await donation.find({ status: "available" })
       .populate("donor", "name phone");
 
     res.json(donations);
@@ -45,7 +59,7 @@ export const getAllDonations = async (req, res) => {
 // NGO REQUEST FOOD
 export const requestDonation = async (req, res) => {
   try {
-    const donation = await Donation.findByIdAndUpdate(
+    const donation = await donation.findByIdAndUpdate(
       req.params.id,
       {
         status: "requested",
@@ -110,5 +124,34 @@ export const completeDonation = async (req, res) => {
 
   } catch (error) {
     res.status(500).json({ message: error.message });
+  }
+};
+
+
+export const acceptDonation = async (req, res) => {
+  try {
+    const { donationId } = req.body;
+
+    if (!donationId)
+      return res.status(400).json({ message: "Donation ID required" });
+
+    const donation = await donation.findById(donationId);
+
+    if (!donation)
+      return res.status(404).json({ message: "Donation not found" });
+
+    if (donation.status !== "available")
+      return res.status(400).json({ message: "Already accepted" });
+
+    donation.status = "accepted";
+    donation.requestedBy = req.user._id;
+    donation.acceptedAt = new Date();
+
+    await donation.save();
+
+    return res.json({ message: "Donation accepted successfully" });
+
+  } catch (err) {
+    return res.status(500).json({ message: err.message });
   }
 };

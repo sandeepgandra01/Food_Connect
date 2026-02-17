@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import axios from "axios";
 import "./addDonation.css";
+import { Navigate, useNavigate } from "react-router-dom";
 
 function AddDonation() {
 
@@ -59,7 +60,7 @@ function AddDonation() {
         address: ""
       });
       setImage(null);
-
+      // useNavigate("/profile")
     } catch (err) {
       alert("Failed to add donation");
       console.log(err.response?.data || err.message);
