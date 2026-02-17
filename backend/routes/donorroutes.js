@@ -6,7 +6,7 @@ const donorroute = Router();
 
 donorroute.post('/register',registerDonor)
 
-donorroute.post('/login',authMiddleware, allowDonor, donorlogin)
+donorroute.post('/login', donorlogin)
 
 donorroute.post('/donate',authMiddleware,allowDonor, donatefood)
 

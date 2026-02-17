@@ -1,29 +1,23 @@
-import Donation from "../schema/donationModel.js";
-import User from "../schema/userModel.js"; // assuming you have a User schema for donors and NGOs
+import donation from "../schema/donationModel.js";
 
-// CREATE DONATION - Donor adds food
+// CREATE DONATION
 export const createDonation = async (req, res) => {
   try {
     const donorId = req.user.id; // from authMiddleware
     const imageName = req.file ? req.file.filename : null;
 
-    const donation = await Donation.create({
+    const donation = new donation({
       donor: donorId,
       foodName: req.body.foodName,
       quantity: req.body.quantity,
       description: req.body.description,
       cookedTime: req.body.cookedTime,
       address: req.body.address,
-      image: imageName,
-      status: "available"
+      image: imageName
     });
-
-    // Notify all NGOs - For now, just a console log
-    const ngos = await User.find({ role: "ngo" });
-    ngos.forEach(ngo => {
-      console.log(`Notification to NGO ${ngo.name}: New donation available - ${donation.foodName}`);
-    });
-
+    await donation.save()
+    console.log("document saved ");
+    
     return res.status(201).json({
       success: true,
       message: "Donation added successfully",

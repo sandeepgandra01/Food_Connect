@@ -2,13 +2,7 @@ import { Schema, model } from "mongoose";
 import mongoose from "mongoose";
 
 const foodDonationSchema = new Schema({
-
-  donor: { 
-    type: mongoose.Schema.Types.ObjectId, 
-    ref: "user", 
-    required: true 
-  },
-
+  donor: { type: mongoose.Schema.Types.ObjectId, ref: "donor", required: true },
   foodName: { type: String, required: true },
   quantity: { type: String, required: true },
   description: { type: String },
@@ -33,6 +27,7 @@ const foodDonationSchema = new Schema({
     ref: "user" 
   },
 
+  requestedBy: { type: mongoose.Schema.Types.ObjectId, ref: "ngo" },
   requestedAt: { type: Date },
 
   // ⭐ NEW: NGO accepted pickup

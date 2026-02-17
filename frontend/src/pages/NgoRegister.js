@@ -7,16 +7,21 @@ function NgoRegister() {
 
   const navigate = useNavigate();
 
-  const [data, setdata] = useState({
+  const [data, setData] = useState({
     name: "",
     email: "",
     phone: "",
-    location: "",
+    address: "",
+    registrationNumber: "",
     password: "",
     confirmPassword: ""
   });
 
-  async function handlesubmit(e) {
+  const handleChange = (e) => {
+    setData({ ...data, [e.target.name]: e.target.value });
+  };
+
+  async function handleSubmit(e) {
     e.preventDefault();
 
     if (data.password !== data.confirmPassword) {
@@ -25,17 +30,31 @@ function NgoRegister() {
     }
 
     try {
-      const response = await axios.post("http://localhost:3001/ngo/register", data);
+      const response = await axios.post("http://localhost:3001/ngo/register",
+        {
+          name: data.name,
+          email: data.email,
+          phone: data.phone,
+          address: data.address,
+          registrationNumber: data.registrationNumber,
+          password: data.password
+        }
+      );
+
+      console.log(response.data);
 
       localStorage.setItem("token", response.data.token);
       localStorage.setItem("user", JSON.stringify(response.data.user));
+      localStorage.setItem("role",response.data.role)
+      console.log(response.data.role)
 
-      navigate("/");
-      window.location.reload();
+      alert("Registration successful!");
+
+      navigate("/profile");
 
     } catch (err) {
-      console.log(err);
-      alert("Registration failed");
+      console.log(err.response?.data?.message);
+      alert(err.response?.data?.message || "Registration failed");
     }
   }
 
@@ -44,53 +63,68 @@ function NgoRegister() {
       <div className="auth-box">
         <h2>NGO Registration</h2>
 
-        <form onSubmit={handlesubmit}>
+        <form onSubmit={handleSubmit}>
 
           <input
             type="text"
+            name="name"
             placeholder="NGO Name"
             value={data.name}
-            onChange={(e) => setdata({ ...data, name: e.target.value })}
+            onChange={handleChange}
             required
           />
 
           <input
             type="email"
+            name="email"
             placeholder="Email"
             value={data.email}
-            onChange={(e) => setdata({ ...data, email: e.target.value })}
+            onChange={handleChange}
             required
           />
 
           <input
             type="tel"
+            name="phone"
             placeholder="Contact Number"
             value={data.phone}
-            onChange={(e) => setdata({ ...data, phone: e.target.value })}
+            onChange={handleChange}
             required
           />
 
           <input
             type="text"
-            placeholder="Location"
-            value={data.location}
-            onChange={(e) => setdata({ ...data, location: e.target.value })}
+            name="address"
+            placeholder="Address"
+            value={data.address}
+            onChange={handleChange}
+            required
+          />
+
+          <input
+            type="text"
+            name="registrationNumber"
+            placeholder="Registration Number"
+            value={data.registrationNumber}
+            onChange={handleChange}
             required
           />
 
           <input
             type="password"
+            name="password"
             placeholder="Password"
             value={data.password}
-            onChange={(e) => setdata({ ...data, password: e.target.value })}
+            onChange={handleChange}
             required
           />
 
           <input
             type="password"
+            name="confirmPassword"
             placeholder="Confirm Password"
             value={data.confirmPassword}
-            onChange={(e) => setdata({ ...data, confirmPassword: e.target.value })}
+            onChange={handleChange}
             required
           />
 
