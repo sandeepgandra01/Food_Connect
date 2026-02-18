@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import {
   FaUserCircle,
@@ -8,9 +8,11 @@ import {
   FaHome
 } from "react-icons/fa";
 import "./dashboard.css";
+import axios from "axios";
 
 function ProfileDashboard() {
   const navigate = useNavigate();
+  const [pending, setPending] = useState([]);
   const token = localStorage.getItem("token");
   const user = JSON.parse(localStorage.getItem("user"));
   const role = localStorage.getItem("role");
@@ -18,6 +20,7 @@ function ProfileDashboard() {
   // Add special class only when dashboard is active
   useEffect(() => {
     document.body.classList.add("dashboard-page");
+    fetchPending();
     return () => {
       document.body.classList.remove("dashboard-page");
     };
@@ -30,6 +33,27 @@ function ProfileDashboard() {
       </h2>
     );
   }
+
+const fetchPending = async () => {
+  try {
+    const token = localStorage.getItem("token");
+
+    const endpoint =
+      role === "donor"
+        ? "http://localhost:3001/donation/pending-donor"
+        : "http://localhost:3001/donation/pending-ngo";
+
+    const res = await axios.get(endpoint, {
+      headers: { Authorization: `Bearer ${token}` }
+    });
+
+    setPending(res.data);
+
+  } catch (err) {
+    console.log(err.message);
+  }
+};
+
 
   const handleLogout = () => {
     localStorage.clear();
@@ -113,7 +137,53 @@ function ProfileDashboard() {
             </div>
           )}
         </div>
+        <div className="pending-donation">
+  <h2>Pending Donations</h2>
+
+  {pending.length === 0 ? (
+    <p>No pending donations</p>
+  ) : (
+    pending.map((item) => (
+      <div key={item._id} className="pending-card">
+
+        <h4>{item.foodName}</h4>
+        <p><strong>Quantity:</strong> {item.quantity}</p>
+        <p>
+          <strong>Accepted On:</strong>{" "}
+          {new Date(item.acceptedAt).toLocaleString()}
+        </p>
+
+        {role === "donor" && (
+          <>
+            <p>
+              <strong>Accepted By:</strong>{" "}
+              {item.acceptedBy?.organizationName}
+            </p>
+            <p>
+              <strong>Contact:</strong>{" "}
+              {item.acceptedBy?.phone}
+            </p>
+          </>
+        )}
+
+        {role === "ngo" && (
+          <>
+            <p>
+              <strong>Donor:</strong> {item.donor?.name}
+            </p>
+            <p>
+              <strong>Contact:</strong> {item.donor?.phone}
+            </p>
+          </>
+        )}
+
       </div>
+    ))
+  )}
+</div>
+
+      </div>
+      
     </div>
   );
 }

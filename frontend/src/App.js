@@ -44,6 +44,7 @@ function LayoutController() {
         <Route path="/add-donation" element={<AddDonation />} />
         <Route path="/my-donations" element={<GetDonations />} />
         <Route path="/all-donations" element={<Viewdonations />} />
+        <Route path='/accepted-donations' element={<></>}/>
       </Routes>
     </>
   );

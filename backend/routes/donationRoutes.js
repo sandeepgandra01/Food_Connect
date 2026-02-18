@@ -2,9 +2,11 @@ import express from "express";
 import {
   createDonation,
   getAllDonations,
-  requestDonation,
   acceptDonation,
-  completeDonation
+  myDonations,
+  getPendingDonor,
+  getPendingNgo,
+  markAsCompleted
 } from "../controller/donationController.js";
 import upload from "../uplodes/upload.js";
 
@@ -17,14 +19,16 @@ const router = express.Router();
 // anyone can view available food
 router.get("/all", getAllDonations);
 
-// NGO requests food
-router.put("/request/:id", authMiddleware, allowNGO, requestDonation);
+router.get('/my-donations', authMiddleware, allowDonor, myDonations)
 
 router.post("/add", authMiddleware, allowDonor, upload.single("image"), createDonation);
 
 router.put("/accept/:id", authMiddleware, allowNGO, acceptDonation);
 
-router.put("/complete/:id", authMiddleware, allowNGO, completeDonation);
+router.get("/pending-donor", authMiddleware,allowDonor,getPendingDonor);
 
+router.get("/pending-ngo", authMiddleware,allowNGO,getPendingNgo);
+
+router.put("/complete/:id", authMiddleware, allowNGO, markAsCompleted);
 
 export default router;
