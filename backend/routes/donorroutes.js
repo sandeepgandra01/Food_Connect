@@ -4,7 +4,7 @@ import { allowDonor, authMiddleware } from "../middleware.js";
 
 const donorroute = Router();
 
-donorroute.post('/register',registerDonor)
+donorroute.post('/register', registerDonor)
 
 donorroute.post('/login', donorlogin)
 

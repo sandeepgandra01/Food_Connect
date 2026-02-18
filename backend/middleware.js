@@ -49,8 +49,9 @@ export const allowNGO = (req, res, next) => {
 export const errorHandler = (err, req, res, next) => {
   console.error("ERROR:", err);
   console.log(err)
-  res.status(err.status || 500).json({
+  return res.status(err.status || 500).json({
     success: false,
     message: err.message || "Internal Server Error",
   });
+  next();
 };
