@@ -11,7 +11,12 @@ import video4 from "./assets/video4.mp4";
 import {
   FaHandHoldingHeart,
   FaUsers,
-  FaAward
+  FaAward,
+  FaEnvelope,
+  FaPhoneAlt,
+  FaFacebookF,
+  FaInstagram,
+  FaTwitter
 } from "react-icons/fa";
 
 function Home() {
@@ -130,7 +135,55 @@ function Home() {
         </div>
       </section>
 
-      <Footer />
+      <footer className="footer">
+      <div className="footer-container">
+
+        {/* Brand Section */}
+        <div className="footer-section">
+          <h3>Food Connect</h3>
+          <p className="footer-tagline">
+            Reducing Food Waste, Feeding Lives
+          </p>
+          <p>
+            Food Connect connects resturents, event organizers, and food donors with NGOs and people in need to reduce food waste and fight hunger.
+          </p>
+        </div>
+
+        {/* About Section */}
+        <div className="footer-section">
+          <h4>About</h4>
+          <p>
+           Food Connect simplifies surplus food donation and distribution.It ensures food reaches the right people quickly, safely, and efficiently-reducing waste and feeding communities.
+          </p>
+        </div>
+
+        {/* Contact Section */}
+        <div className="footer-section">
+          <h4>Contact</h4>
+          <p><FaEnvelope /> support@foodconnect.com</p>
+         <p><FaPhoneAlt /> +91 8897416158</p>
+          <div className="social-icons">
+          <FaFacebookF />
+          <FaInstagram />
+          <FaTwitter />
+        </div>
+        </div>
+
+        {/* Quick Links */}
+        <div className="footer-section">
+          <h4>Quick Links</h4>
+          <p>Donate Food</p>
+          <p>Request Food</p>
+      
+        </div>
+
+      </div>
+
+      {/* Bottom Section */}
+      <div className="footer-bottom">
+        © {new Date().getFullYear()} Food Connect | Reduce Hunger Together ❤️
+      </div>
+    </footer>
     </>
   );
 }

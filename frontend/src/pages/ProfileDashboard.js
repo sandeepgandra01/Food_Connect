@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import {
   FaUserCircle,
@@ -10,14 +10,25 @@ import {
 import "./dashboard.css";
 
 function ProfileDashboard() {
-
   const navigate = useNavigate();
   const token = localStorage.getItem("token");
   const user = JSON.parse(localStorage.getItem("user"));
   const role = localStorage.getItem("role");
 
+  // Add special class only when dashboard is active
+  useEffect(() => {
+    document.body.classList.add("dashboard-page");
+    return () => {
+      document.body.classList.remove("dashboard-page");
+    };
+  }, []);
+
   if (!token) {
-    return <h2 style={{ textAlign: "center", marginTop: "50px" }}>Please login first</h2>;
+    return (
+      <h2 style={{ textAlign: "center", marginTop: "50px" }}>
+        Please login first
+      </h2>
+    );
   }
 
   const handleLogout = () => {
@@ -28,7 +39,6 @@ function ProfileDashboard() {
 
   return (
     <div className="dashboard-layout">
-
       {/* SIDEBAR */}
       <div className="sidebar">
         <h2 className="logo">FoodConnect</h2>
@@ -40,9 +50,6 @@ function ProfileDashboard() {
 
           {role === "donor" && (
             <>
-              <li onClick={() => navigate("/add-donation")}>
-                <FaDonate /> Add Donation
-              </li>
               <li onClick={() => navigate("/my-donations")}>
                 📋 My Donations
               </li>
@@ -68,9 +75,8 @@ function ProfileDashboard() {
 
       {/* MAIN CONTENT */}
       <div className="dashboard-main">
-
         <div className="topbar">
-          <h3>Dashboard</h3>
+          <h3>Welcome back 👋</h3>
           <div className="user-info">
             <FaUserCircle />
             <span>{user?.name}</span>
@@ -78,12 +84,17 @@ function ProfileDashboard() {
         </div>
 
         <div className="content">
-
           <div className="card">
             <h4>Profile Information</h4>
-            <p><strong>Name:</strong> {user?.name}</p>
-            <p><strong>Email:</strong> {user?.email}</p>
-            <p><strong>Role:</strong> {role}</p>
+            <p>
+              <strong>Name:</strong> {user?.name}
+            </p>
+            <p>
+              <strong>Email:</strong> {user?.email}
+            </p>
+            <p>
+              <strong>Role:</strong> {role}
+            </p>
           </div>
 
           {role === "donor" && (
@@ -101,11 +112,8 @@ function ProfileDashboard() {
               <p>Helping reduce hunger</p>
             </div>
           )}
-
         </div>
-
       </div>
-
     </div>
   );
 }
