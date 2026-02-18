@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from "react";
+import { useNavigate } from "react-router-dom";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
 import "./Home.css";
@@ -20,6 +21,19 @@ import {
 } from "react-icons/fa";
 
 function Home() {
+
+  const navigate = useNavigate();
+
+  const handleDonateClick = () => {
+    const token = localStorage.getItem("token");
+  const role = localStorage.getItem("role");
+
+  if (token && role === "donor") {
+    navigate("/add-donation");   // Already logged in donor
+  } else {
+    navigate("/donor-login");    // Not logged in
+  }
+  };
 
   // React Counter State
   const [stats, setStats] = useState({
@@ -66,6 +80,11 @@ function Home() {
             Join us in connecting surplus food with those in need. Together,
             we can create a world where no plate goes to waste and every meal makes a difference.
           </p>
+
+          {/* Donate Button Added */}
+          <button className="hero-donate-btn" onClick={handleDonateClick}>
+            Donate Food
+          </button>
         </div>
       </section>
 
@@ -135,55 +154,54 @@ function Home() {
         </div>
       </section>
 
+      {/* FOOTER */}
       <footer className="footer">
-      <div className="footer-container">
+        <div className="footer-container">
 
-        {/* Brand Section */}
-        <div className="footer-section">
-          <h3>Food Connect</h3>
-          <p className="footer-tagline">
-            Reducing Food Waste, Feeding Lives
-          </p>
-          <p>
-            Food Connect connects resturents, event organizers, and food donors with NGOs and people in need to reduce food waste and fight hunger.
-          </p>
+          <div className="footer-section">
+            <h3>Food Connect</h3>
+            <p className="footer-tagline">
+              Reducing Food Waste, Feeding Lives
+            </p>
+            <p>
+              Food Connect connects resturents, event organizers, and food donors with NGOs and people in need to reduce food waste and fight hunger.
+            </p>
+          </div>
+
+          <div className="footer-section">
+            <h4>About</h4>
+            <p>
+              Food Connect simplifies surplus food donation and distribution.
+              It ensures food reaches the right people quickly, safely, and efficiently —
+              reducing waste and feeding communities.
+            </p>
+          </div>
+
+          <div className="footer-section">
+            <h4>Contact</h4>
+            <p><FaEnvelope /> support@foodconnect.com</p>
+            <p><FaPhoneAlt /> +91 8897416158</p>
+            <div className="social-icons">
+              <FaFacebookF />
+              <FaInstagram />
+              <FaTwitter />
+            </div>
+          </div>
+
+          <div className="footer-section">
+            <h4>Quick Links</h4>
+            <p style={{ cursor: "pointer" }} onClick={handleDonateClick}>
+              Donate Food
+            </p>
+            <p>Request Food</p>
+          </div>
+
         </div>
 
-        {/* About Section */}
-        <div className="footer-section">
-          <h4>About</h4>
-          <p>
-           Food Connect simplifies surplus food donation and distribution.It ensures food reaches the right people quickly, safely, and efficiently-reducing waste and feeding communities.
-          </p>
+        <div className="footer-bottom">
+          © {new Date().getFullYear()} Food Connect | Reduce Hunger Together ❤️
         </div>
-
-        {/* Contact Section */}
-        <div className="footer-section">
-          <h4>Contact</h4>
-          <p><FaEnvelope /> support@foodconnect.com</p>
-         <p><FaPhoneAlt /> +91 8897416158</p>
-          <div className="social-icons">
-          <FaFacebookF />
-          <FaInstagram />
-          <FaTwitter />
-        </div>
-        </div>
-
-        {/* Quick Links */}
-        <div className="footer-section">
-          <h4>Quick Links</h4>
-          <p>Donate Food</p>
-          <p>Request Food</p>
-      
-        </div>
-
-      </div>
-
-      {/* Bottom Section */}
-      <div className="footer-bottom">
-        © {new Date().getFullYear()} Food Connect | Reduce Hunger Together ❤️
-      </div>
-    </footer>
+      </footer>
     </>
   );
 }
