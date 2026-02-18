@@ -4,7 +4,7 @@ import "./addDonation.css";
 import { Navigate, useNavigate } from "react-router-dom";
 
 function AddDonation() {
-
+  const navigate = useNavigate();
   const [form, setForm] = useState({
     foodName: "",
     quantity: "",
@@ -61,6 +61,7 @@ function AddDonation() {
       });
       setImage(null);
       // useNavigate("/profile")
+      navigate('/profile')
     } catch (err) {
       alert("Failed to add donation");
       console.log(err.response?.data || err.message);

@@ -1,5 +1,6 @@
 import donation from "../schema/donationModel.js";
 import donor from "../schema/donorModel.js"
+import mongoose from "mongoose";
 
 // CREATE DONATION
 export const createDonation = async (req, res) => {
@@ -40,6 +41,7 @@ export const createDonation = async (req, res) => {
     });
 
   } catch (error) {
+    console.log(error.message)
     return res.status(500).json({ success: false, message: error.message });
   }
 };
@@ -59,15 +61,17 @@ export const getAllDonations = async (req, res) => {
 
 export const getPendingDonor = async (req, res) => {
   try {
-    const donorId = req.userId;
-
+    console.log("getpendingdonor")
+    const donorId =  req.userId;
+    console.log(donorId)
+    console.log(await donation.find({donor: req.userId, status: "accepted"}))
     const donations = await donation.find({
-      donor: donorId,
+      donor: req.userId,
       status: "accepted"
     })
-    .populate("acceptedBy", "organizationName phone")
+    .populate("acceptedBy", " name phone")
     .sort({ acceptedAt: -1 });
-
+    console.log(donations)
     return res.json(donations);
 
   } catch (err) {
@@ -77,18 +81,20 @@ export const getPendingDonor = async (req, res) => {
 
 export const getPendingNgo = async (req, res) => {
   try {
+    console.log("getpendingngo")
     const ngoId = req.userId;
-    console.log(ngoId)
+    console.log(await donation.find({status: "accepted"}))
+
     const donations = await donation.find({
       acceptedBy: ngoId,
-      status: "accepted"
-    })
+      status: "accepted"})
     .populate("donor","name phone")
     .sort({ acceptedAt: -1 });
     console.log(donations)
     return res.json(donations);
 
   } catch (err) {
+    console.log(err.message)
     return res.status(500).json({ message: err.message });
   }
 };
@@ -132,9 +138,9 @@ export const acceptDonation = async (req, res) => {
     }
 
     obj.status = "accepted";
-    obj.requestedBy = req.userId;
+    obj.acceptedBy = req.userId;
     obj.acceptedAt = new Date();
-
+    
     console.log(await obj.save());
 
     return res.json({ message: "Donation accepted successfully" });

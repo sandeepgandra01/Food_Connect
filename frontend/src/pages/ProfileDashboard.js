@@ -157,7 +157,7 @@ const fetchPending = async () => {
           <>
             <p>
               <strong>Accepted By:</strong>{" "}
-              {item.acceptedBy?.organizationName}
+              {item.acceptedBy?.name}
             </p>
             <p>
               <strong>Contact:</strong>{" "}
