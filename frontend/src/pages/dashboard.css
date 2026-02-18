@@ -148,3 +148,16 @@ body.dashboard-page #root {
 .highlight p {
   opacity: 0.9;
 }
+
+.pending-donation {
+  margin-top: 30px;
+}
+
+.pending-card {
+  background: white;
+  padding: 15px;
+  margin-bottom: 15px;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+

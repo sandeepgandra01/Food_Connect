@@ -43,7 +43,7 @@ function Viewdonations() {
 
   try {
     const token = localStorage.getItem("token");
-
+    console.log(id)
     await axios.put(
       `http://localhost:3001/donation/accept/${id}`,
       {},
@@ -56,6 +56,7 @@ function Viewdonations() {
     fetchDonations(); // refresh list
 
     } catch (err) {
+      console.log(err.message)
         alert("Failed to accept donation");
     }
     }

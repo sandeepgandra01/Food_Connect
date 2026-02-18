@@ -24,7 +24,7 @@ function GetDonations() {
         }
       );
 
-      setDonations(response.data.donations);
+      setDonations(response.data);
       setLoading(false);
 
     } catch (err) {

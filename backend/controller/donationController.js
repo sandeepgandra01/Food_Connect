@@ -57,100 +57,117 @@ export const getAllDonations = async (req, res) => {
   }
 };
 
-// NGO REQUEST FOOD
-export const requestDonation = async (req, res) => {
+export const getPendingDonor = async (req, res) => {
   try {
-    const donation = await donation.findByIdAndUpdate(
-      req.params.id,
-      {
-        status: "requested",
-        requestedBy: req.user.id,
-        requestedAt: new Date()
-      },
-      { new: true }
-    );
+    const donorId = req.userId;
 
-    res.json({
-      success: true,
-      message: "Food requested successfully",
-      donation
-    });
+    const donations = await donation.find({
+      donor: donorId,
+      status: "accepted"
+    })
+    .populate("acceptedBy", "organizationName phone")
+    .sort({ acceptedAt: -1 });
 
-  } catch (error) {
-    res.status(500).json({ message: error.message });
+    return res.json(donations);
+
+  } catch (err) {
+    return res.status(500).json({ message: err.message });
   }
 };
 
-// NGO ACCEPT DONATION (confirm pickup)
-// export const acceptDonation = async (req, res) => {
-//   try {
-//     const donation = await Donation.findByIdAndUpdate(
-//       req.params.id,
-//       {
-//         status: "accepted",
-//         acceptedBy: req.user.id,
-//         acceptedAt: new Date()
-//       },
-//       { new: true }
-//     );
-
-//     res.json({
-//       success: true,
-//       message: "Pickup confirmed by NGO",
-//       donation
-//     });
-
-//   } catch (error) {
-//     res.status(500).json({ message: error.message });
-//   }
-// };
-
-// MARK DONATION AS COMPLETED
-export const completeDonation = async (req, res) => {
+export const getPendingNgo = async (req, res) => {
   try {
-    const donation = await Donation.findByIdAndUpdate(
-      req.params.id,
-      {
-        status: "completed",
-        pickupTime: new Date()
-      },
-      { new: true }
-    );
+    const ngoId = req.userId;
+    console.log(ngoId)
+    const donations = await donation.find({
+      acceptedBy: ngoId,
+      status: "accepted"
+    })
+    .populate("donor","name phone")
+    .sort({ acceptedAt: -1 });
+    console.log(donations)
+    return res.json(donations);
 
-    res.json({
-      success: true,
-      message: "Food picked up successfully",
-      donation
-    });
-
-  } catch (error) {
-    res.status(500).json({ message: error.message });
+  } catch (err) {
+    return res.status(500).json({ message: err.message });
   }
 };
 
+
+export const myDonations = async (req, res) => {
+  try {
+    const donorId = req.userId;
+
+    const donations = await donation.find({ donor: donorId })
+      .populate("acceptedBy", "organizationName phone")
+      .sort({ createdAt: -1 });
+
+    return res.json(donations);
+
+  } catch (err) {
+    console.log(err.message)
+    return res.status(500).json({ message: err.message });
+  }
+};
 
 export const acceptDonation = async (req, res) => {
   try {
-    const { donationId } = req.body;
-
-    if (!donationId)
+    const  donationId  = req.params.id;
+    console.log(donationId)
+    if (!donationId){
+      console.log("Donation ID required")
       return res.status(400).json({ message: "Donation ID required" });
+    }
 
-    const donation = await donation.findById(donationId);
+    const obj = await donation.findById(donationId);
 
-    if (!donation)
+    if (!obj){
+      console.log("Donation not found")
       return res.status(404).json({ message: "Donation not found" });
-
-    if (donation.status !== "available")
+    }
+      
+    if (obj.status !== "available"){
+      console.log("Donation accepted")
       return res.status(400).json({ message: "Already accepted" });
+    }
 
-    donation.status = "accepted";
-    donation.requestedBy = req.user._id;
-    donation.acceptedAt = new Date();
+    obj.status = "accepted";
+    obj.requestedBy = req.userId;
+    obj.acceptedAt = new Date();
 
-    await donation.save();
+    console.log(await obj.save());
 
     return res.json({ message: "Donation accepted successfully" });
+
+  } catch (err) {
+    return res.status(500).json({ message: err.message });
+  }
+};
+
+export const markAsCompleted = async (req, res) => {
+  try {
+    const { id } = req.params;
+    const userId = req.userId;
+
+    const obj = await donation.findById(id);
+
+    if (!obj) {
+      return res.status(404).json({ message: "Donation not found" });
+    }
+
+    if (
+      obj.status !== "accepted" ||
+      obj.acceptedBy.toString() !== userId
+    ) {
+      return res.status(403).json({ message: "Not allowed" });
+    }
+
+    obj.status = "completed";
+    obj.pickupTime = new Date();
+
+    await obj.save();
+
+    return res.status(200).json({ message: "Donation marked as completed" });
 
   } catch (err) {
     return res.status(500).json({ message: err.message });
