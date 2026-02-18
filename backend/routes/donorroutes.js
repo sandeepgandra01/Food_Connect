@@ -10,6 +10,4 @@ donorroute.post('/login', donorlogin)
 
 donorroute.post('/donate',authMiddleware,allowDonor, donatefood)
 
-
-
 export {donorroute}

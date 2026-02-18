@@ -85,7 +85,6 @@ function AddDonation() {
 
           <input name="address" value={form.address} onChange={handleChange} placeholder="Pickup Address" required />
 
-          {/* ⭐ IMAGE INPUT */}
           <input type="file" accept="image/*" onChange={handleImage} required/>
 
           <button type="submit">Submit Donation</button>

@@ -69,7 +69,7 @@ export const getPendingDonor = async (req, res) => {
       donor: req.userId,
       status: "accepted"
     })
-    .populate("acceptedBy", " name phone")
+    .populate("acceptedBy", "name phone")
     .sort({ acceptedAt: -1 });
     console.log(donations)
     return res.json(donations);

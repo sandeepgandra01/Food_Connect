@@ -19,14 +19,17 @@ import {
   FaInstagram,
   FaTwitter
 } from "react-icons/fa";
+import { useNavigate } from "react-router-dom";
 
 function Home() {
 
-  const navigate = useNavigate();
 
-  const handleDonateClick = () => {
+    const navigate = useNavigate()
+
+    const handleDonateClick = () => {
     const token = localStorage.getItem("token");
-  const role = localStorage.getItem("role");
+    const role = localStorage.getItem("role");
+
 
   if (token && role === "donor") {
     navigate("/add-donation");   // Already logged in donor
