@@ -16,7 +16,7 @@ adminrouter.post("/login", adminLogin);
 adminrouter.get("/pending-ngos", adminAuth, getPendingNgos);
 adminrouter.get("/approved-ngos", adminAuth, getActiveNgos);
 adminrouter.put("/approve/:id", adminAuth, approveNgo);
-adminrouter.put("/reject/:id", adminAuth, rejectNgo);
+adminrouter.delete("/reject/:id", adminAuth,rejectNgo);
 adminrouter.get("/donors", adminAuth, getAllDonors);
 
 export default adminrouter;

@@ -5,6 +5,11 @@ import { Navigate, useNavigate } from "react-router-dom";
 
 function AddDonation() {
   const navigate = useNavigate();
+  const now = new Date();
+  const maxTime = now.toISOString().slice(0, 16);
+  const eightHoursAgo = new Date(now.getTime() - 8 * 60 * 60 * 1000);
+  const minTime = eightHoursAgo.toISOString().slice(0, 16);
+
   const [form, setForm] = useState({
     foodName: "",
     quantity: "",
@@ -81,7 +86,8 @@ function AddDonation() {
 
           <textarea name="description" value={form.description} onChange={handleChange} placeholder="Description" />
 
-          <input name="cookedTime" type="datetime-local" value={form.cookedTime} onChange={handleChange} required />
+          <input name="cookedTime" type="datetime-local" value={form.cookedTime} onChange={handleChange} 
+          min={minTime} max={maxTime}required/>
 
           <input name="address" value={form.address} onChange={handleChange} placeholder="Pickup Address" required />
 

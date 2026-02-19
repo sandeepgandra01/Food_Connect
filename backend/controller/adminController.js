@@ -79,13 +79,15 @@ export const approveNgo = async (req, res) => {
 // REJECT NGO
 export const rejectNgo = async (req, res) => {
   try {
-    const updated = await ngo.deleteOne(req.params.id);
+    console.log(req.params)
+    const { id } = req.params;
+    console.log(id);
+    const deletedNgo = await ngo.findByIdAndDelete(id);
 
-    if (!updated) {
+    if (!deletedNgo) {
       return res.status(404).json({ message: "NGO not found" });
     }
-
-    return res.json({ message: "Rejected Successfully", ngo: updated });
+    return res.json({ message: "Rejected Successfully" });
   } catch (err) {
     return res.status(500).json({ message: err.message });
   }

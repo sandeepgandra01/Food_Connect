@@ -70,7 +70,6 @@ function Navbar() {
                 <ul className="dropdown-menu">
                   <li><Link to="/donor-login">Donor Login</Link></li>
                   <li><Link to="/ngo-login">NGO Login</Link></li>
-                  <li><Link to="/admin-login">Admin Login</Link></li>
                 </ul>
               )}
             </li>

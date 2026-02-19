@@ -18,11 +18,10 @@ function Adminlogin() {
       // Store token
       localStorage.setItem("token", res.data.token);
 
-      // Store user object for Navbar role checking
       localStorage.setItem(
         "user",
         JSON.stringify({
-          name: "Admin",
+          name: "sandeep",
           role: "admin",
         })
       );

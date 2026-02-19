@@ -54,12 +54,40 @@ const fetchPending = async () => {
   }
 };
 
+const handleComplete = async (id) => {
+  const confirmComplete = window.confirm(
+    "Are you sure you completed this pickup?"
+  );
+
+  if (!confirmComplete) return;
+
+  try {
+    const token = localStorage.getItem("token");
+
+    await axios.put(
+      `http://localhost:3001/donation/complete/${id}`,
+      {},
+      {
+        headers: { Authorization: `Bearer ${token}` }
+      }
+    );
+
+    alert("Donation marked as completed 🎉");
+    fetchPending(); // refresh list
+
+  } catch (err) {
+    console.log(err.message);
+    alert("Failed to mark completed");
+  }
+};
+
 
   const handleLogout = () => {
     localStorage.clear();
     navigate("/");
     window.location.reload();
   };
+
 
   return (
     <div className="dashboard-layout">
@@ -162,6 +190,7 @@ const fetchPending = async () => {
             <p>
               <strong>Contact:</strong> {item.acceptedBy?.phone}
             </p>
+            
           </>
         )}
 
@@ -173,6 +202,9 @@ const fetchPending = async () => {
             <p>
               <strong>Contact:</strong> {item.donor?.phone}
             </p>
+            <button className="complete-btn" onClick={() => handleComplete(item._id)}>
+              Mark as Completed
+            </button>
           </>
         )}
 

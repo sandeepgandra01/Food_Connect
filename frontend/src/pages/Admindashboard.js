@@ -51,6 +51,7 @@ const d = await axios.get(
   };
 
   const approve = async (id) => {
+    if (!window.confirm("Approve this NGO?")) return;
     try{
       console.log("Accept")
       console.log(token)
@@ -66,11 +67,12 @@ const d = await axios.get(
   };
 
   const reject = async (id) => {
+    if (!window.confirm("Reject this NGO?")) return;
     try{
       console.log("reject")
       console.log(token)
       await axios.delete(
-      `http://localhost:3001/admin/reject/${id}`,{},
+      `http://localhost:3001/admin/reject/${id}`,
       {
         headers: {
           Authorization: `Bearer ${token}`
@@ -84,8 +86,8 @@ const d = await axios.get(
   };
 
   const logout = () => {
-    localStorage.removeItem("adminToken");
-    navigate("/admin-login");
+    localStorage.removeItem("token");
+    navigate("/");
   };
 
  return (

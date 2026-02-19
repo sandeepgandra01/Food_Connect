@@ -123,11 +123,11 @@ export const myDonations = async (req, res) => {
 
 export const acceptDonation = async (req, res) => {
   try {
-    // const ngoid = await ngo.findById(userId)
-    // if(!ngoid.isVerified){
-    //   const err = new Error("Ngo is not verified");
-    //   throw err;
-    // }
+    const ngoid = await ngo.findById(userId)
+    if(!ngoid.isVerified){
+      const err = new Error("Ngo is not verified");
+      throw err;
+    }
     const  donationId  = req.params.id;
     console.log(donationId)
     if (!donationId){
@@ -198,7 +198,7 @@ export const getAcceptedDonations = async (req, res) => {
 
     const accepted = await donation.find({
       acceptedBy: ngoId,
-      status: "accepted"
+      status: "completed"
     })
     .populate("donor", "name phone")
     .sort({ acceptedAt: -1 });
@@ -209,3 +209,11 @@ export const getAcceptedDonations = async (req, res) => {
     return res.status(500).json({ message: err.message });
   }
 };
+
+export const deleteDonation = async(req,res)=>{
+  try{
+
+  }catch(err){
+
+  }
+}
