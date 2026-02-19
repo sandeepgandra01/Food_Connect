@@ -15,19 +15,18 @@ function Navbar() {
 
   // Get user from localStorage
   useEffect(() => {
-  const storedUser = localStorage.getItem("user");
+    const storedUser = localStorage.getItem("user");
 
-  if (storedUser && storedUser !== "undefined") {
-    setUser(JSON.parse(storedUser));
-  } else {
-    setUser(null);
-  }
-}, []);
-
+    if (storedUser && storedUser !== "undefined") {
+      setUser(JSON.parse(storedUser));
+    } else {
+      setUser(null);
+    }
+  }, []);
 
   // Close dropdown when clicking outside
   useEffect(() => {
-    function handleClickOutside(event) {  
+    function handleClickOutside(event) {
       if (loginRef.current && !loginRef.current.contains(event.target)) {
         setLoginOpen(false);
       }
@@ -42,7 +41,7 @@ function Navbar() {
     };
   }, []);
 
-  // Logout function
+  // Logout
   const handleLogout = () => {
     localStorage.clear();
     navigate("/");
@@ -62,7 +61,6 @@ function Navbar() {
         {/* NOT LOGGED IN */}
         {!user && (
           <>
-            {/* Login */}
             <li className="dropdown" ref={loginRef}>
               <button onClick={() => setLoginOpen(!loginOpen)} className="nav-btn">
                 Login ▾
@@ -72,11 +70,11 @@ function Navbar() {
                 <ul className="dropdown-menu">
                   <li><Link to="/donor-login">Donor Login</Link></li>
                   <li><Link to="/ngo-login">NGO Login</Link></li>
+                  <li><Link to="/admin-login">Admin Login</Link></li>
                 </ul>
               )}
             </li>
 
-            {/* Register */}
             <li className="dropdown" ref={registerRef}>
               <button
                 onClick={() => setRegisterOpen(!registerOpen)}
@@ -95,18 +93,34 @@ function Navbar() {
           </>
         )}
 
-        {/* LOGGED IN */}
+        {/* LOGGED IN USERS */}
         {user && (
           <>
-            <li>
-              <button
-                className="nav-btn"
-                onClick={() => navigate("/add-donation")}
-              >
-                ➕ Add Donation
-              </button>
-            </li>
+            {/* DONOR ONLY */}
+            {user.role === "donor" && (
+              <li>
+                <button
+                  className="nav-btn"
+                  onClick={() => navigate("/add-donation")}
+                >
+                  ➕ Add Donation
+                </button>
+              </li>
+            )}
 
+            {/* ADMIN ONLY */}
+            {user.role === "admin" && (
+              <li>
+                <button
+                  className="nav-btn"
+                  onClick={() => navigate("/admin-dashboard")}
+                >
+                  🛠 Admin Dashboard
+                </button>
+              </li>
+            )}
+
+            {/* USER MENU */}
             <li className="dropdown">
               <button className="nav-btn">
                 👤 {user.name} ▾

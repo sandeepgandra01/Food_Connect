@@ -1,7 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import Navbar from "./components/Navbar";
-import Footer from "./components/Footer";
 import "./Home.css";
 
 import bgVideo from "./assets/food-bg.mp4";
@@ -20,32 +19,29 @@ import {
   FaTwitter
 } from "react-icons/fa";
 
-
 function Home() {
 
+  const navigate = useNavigate();
 
-    const navigate = useNavigate()
+  const token = localStorage.getItem("token");
+  const role = localStorage.getItem("role");
 
-    const handleDonateClick = () => {
-    const token = localStorage.getItem("token");
-    const role = localStorage.getItem("role");
-
-
-  if (token && role === "donor") {
-    navigate("/add-donation");   // Already logged in donor
-  } else {
-    navigate("/donor-login");    // Not logged in
-  }
+  const handleDonateClick = () => {
+    if (token && role === "donor") {
+      navigate("/add-donation");
+    } else {
+      navigate("/donor-login");
+    }
   };
 
-  // React Counter State
+  // Counter State
   const [stats, setStats] = useState({
     donations: 0,
     lives: 0,
     years: 0
   });
 
-  // Smooth Counter Animation
+  // Counter Animation
   useEffect(() => {
     let d = 0, l = 0, y = 0;
 
@@ -84,10 +80,12 @@ function Home() {
             we can create a world where no plate goes to waste and every meal makes a difference.
           </p>
 
-          {/* Donate Button Added */}
-          <button className="hero-donate-btn" onClick={handleDonateClick}>
-            Donate Food
-          </button>
+          {/* Show Donate Button only for Donor or Not Logged In */}
+          {(!token || role === "donor") && (
+            <button className="hero-donate-btn" onClick={handleDonateClick}>
+              Donate Food
+            </button>
+          )}
         </div>
       </section>
 
@@ -166,18 +164,6 @@ function Home() {
             <p className="footer-tagline">
               Reducing Food Waste, Feeding Lives
             </p>
-            <p>
-              Food Connect connects resturents, event organizers, and food donors with NGOs and people in need to reduce food waste and fight hunger.
-            </p>
-          </div>
-
-          <div className="footer-section">
-            <h4>About</h4>
-            <p>
-              Food Connect simplifies surplus food donation and distribution.
-              It ensures food reaches the right people quickly, safely, and efficiently —
-              reducing waste and feeding communities.
-            </p>
           </div>
 
           <div className="footer-section">
@@ -193,10 +179,15 @@ function Home() {
 
           <div className="footer-section">
             <h4>Quick Links</h4>
-            <p style={{ cursor: "pointer" }} onClick={handleDonateClick}>
-              Donate Food
-            </p>
-            <p>Request Food</p>
+
+            {/* Hide Donate in footer for NGO */}
+            {(!token || role === "donor") && (
+              <p style={{ cursor: "pointer" }} onClick={handleDonateClick}>
+                Donate Food
+              </p>
+            )}
+
+            <p>Donate Food</p>
           </div>
 
         </div>
