@@ -69,3 +69,22 @@ h2 {
 .accept-btn:hover {
   background: #218838;
 }
+
+.search-box {
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+.city-input {
+  padding: 10px 15px;
+  width: 250px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  outline: none;
+  font-size: 14px;
+}
+
+.city-input:focus {
+  border-color: #4CAF50;
+}
+

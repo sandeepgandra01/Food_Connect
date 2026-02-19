@@ -6,6 +6,7 @@ function Viewdonations() {
 
   const [donations, setDonations] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [city, setCity] = useState("");
 
   useEffect(() => {
     fetchDonations();
@@ -23,7 +24,7 @@ function Viewdonations() {
           }
         }
       );
-      console.log(response.data)
+
       setDonations(response.data);
       setLoading(false);
 
@@ -33,47 +34,61 @@ function Viewdonations() {
     }
   };
 
- const handleAccept = async (id) => {
+  const handleAccept = async (id) => {
 
-  const confirmAccept = window.confirm(
-    "Are you sure you want to accept this donation?"
-  );
-
-  if (!confirmAccept) return; // stop if user clicks Cancel
-
-  try {
-    const token = localStorage.getItem("token");
-    console.log(id)
-    await axios.put(
-      `http://localhost:3001/donation/accept/${id}`,
-      {},
-      {
-        headers: { Authorization: `Bearer ${token}` }
-      }
+    const confirmAccept = window.confirm(
+      "Are you sure you want to accept this donation?"
     );
 
-    alert("Donation Accepted ❤️");
-    fetchDonations(); // refresh list
+    if (!confirmAccept) return;
+
+    try {
+      const token = localStorage.getItem("token");
+
+      await axios.put(
+        `http://localhost:3001/donation/accept/${id}`,
+        {},
+        {
+          headers: { Authorization: `Bearer ${token}` }
+        }
+      );
+
+      alert("Donation Accepted ❤️");
+      fetchDonations(); 
 
     } catch (err) {
-      console.log(err.message)
-        alert("Failed to accept donation");
+      console.log(err.message);
+      alert("Failed to accept donation");
     }
-    }
-
-
+  };
 
   if (loading) return <h2 className="loading">Loading donations...</h2>;
+
+  // Filter donations based on city search
+  const filteredDonations = donations.filter((item) =>
+    item.address.toLowerCase().includes(city.toLowerCase())
+  );
 
   return (
     <div className="ngo-container">
       <h2>Available Donations</h2>
 
-      {donations.length === 0 ? (
-        <p className="no-data">No donations available</p>
+      {/* 🔍 SEARCH BOX */}
+      <div className="search-box">
+        <input
+          type="text"
+          placeholder="Search by city..."
+          value={city}
+          onChange={(e) => setCity(e.target.value)}
+          className="city-input"
+        />
+      </div>
+
+      {filteredDonations.length === 0 ? (
+        <p className="no-data">No donations found</p>
       ) : (
         <div className="ngo-grid">
-          {donations.map((item) => (
+          {filteredDonations.map((item) => (
             <div key={item._id} className="ngo-card">
 
               <img
@@ -85,7 +100,10 @@ function Viewdonations() {
               <h3>{item.foodName}</h3>
               <p><strong>Quantity:</strong> {item.quantity}</p>
               <p><strong>Address:</strong> {item.address}</p>
-              <p><strong>Cooked:</strong> {new Date(item.cookedTime).toLocaleString()}</p>
+              <p>
+                <strong>Cooked:</strong>{" "}
+                {new Date(item.cookedTime).toLocaleString()}
+              </p>
 
               <div className="donor-info">
                 <p><strong>Donor:</strong> {item.donor?.name}</p>
@@ -106,6 +124,5 @@ function Viewdonations() {
     </div>
   );
 }
-
 
 export default Viewdonations;

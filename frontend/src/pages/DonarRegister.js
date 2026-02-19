@@ -34,6 +34,7 @@ window.location.reload(); // important
 
     } catch (err) {
       console.log(err.message);
+      alert(err.response?.data?.message)
     }
   }
 

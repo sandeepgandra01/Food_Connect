@@ -6,7 +6,8 @@ import {
   myDonations,
   getPendingDonor,
   getPendingNgo,
-  markAsCompleted
+  markAsCompleted,
+  getAcceptedDonations
 } from "../controller/donationController.js";
 import upload from "../uplodes/upload.js";
 
@@ -30,5 +31,7 @@ router.get("/pending-donor", authMiddleware,allowDonor,getPendingDonor);
 router.get("/pending-ngo", authMiddleware,allowNGO,getPendingNgo);
 
 router.put("/complete/:id", authMiddleware, allowNGO, markAsCompleted);
+
+router.get("/accepted", authMiddleware, getAcceptedDonations)
 
 export default router;

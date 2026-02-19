@@ -21,7 +21,7 @@ function NgoLogin() {
       localStorage.setItem("user", JSON.stringify(response.data.user));
       localStorage.setItem("role",response.data.role)
       console.log(response.data.role)
-      navigate("/");
+      navigate("/profile");
       window.location.reload();
 
     } catch (err) {

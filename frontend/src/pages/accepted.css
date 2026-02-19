@@ -1,0 +1,38 @@
+.accepted-container {
+  padding: 30px;
+}
+
+.accepted-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 20px;
+  margin-top: 20px;
+}
+
+.accepted-card {
+  background: #ffffff;
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.accepted-card h3 {
+  margin-bottom: 10px;
+  color: #2c3e50;
+}
+
+.donor-info {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid #ddd;
+}
+
+.loading {
+  text-align: center;
+  margin-top: 50px;
+}
+
+.no-data {
+  margin-top: 20px;
+  color: gray;
+}

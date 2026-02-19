@@ -19,7 +19,7 @@ import {
   FaInstagram,
   FaTwitter
 } from "react-icons/fa";
-import { useNavigate } from "react-router-dom";
+
 
 function Home() {
 

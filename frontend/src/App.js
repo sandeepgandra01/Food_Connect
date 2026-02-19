@@ -10,6 +10,10 @@ import ProfileDashboard from './pages/ProfileDashboard.js';
 import AddDonation from './pages/AddDonation.js';
 import GetDonations from './pages/Getdonations.js';
 import Viewdonations from './pages/Viewdonations.js';
+import Adminlogin from './pages/Adminlogin.js';
+import Admindashboard from './pages/Admindashboard.js';
+import Accepteddonations from './pages/Accepteddonations.js';
+// import Admindashboard from './pages/Admindashboard.js';
 
 
 /* 🔹 This component decides when to show navbar */
@@ -44,7 +48,10 @@ function LayoutController() {
         <Route path="/add-donation" element={<AddDonation />} />
         <Route path="/my-donations" element={<GetDonations />} />
         <Route path="/all-donations" element={<Viewdonations />} />
-        <Route path='/accepted-donations' element={<></>}/>
+        <Route path='/accepted-donations' element={<Accepteddonations/>}/>
+        <Route path='/admin-login' element={<Adminlogin/>} />
+        {/* <Route path='/admin-dashboard' element={<Admindashboard/>} /> */}
+        <Route path='/admin-dashboard' element={<Admindashboard/>} />
       </Routes>
     </>
   );

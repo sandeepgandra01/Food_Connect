@@ -54,7 +54,7 @@ function NgoRegister() {
 
     } catch (err) {
       console.log(err.response?.data?.message);
-      alert(err.response?.data?.message || "Registration failed");
+      alert(err.response?.data?.message);
     }
   }
 

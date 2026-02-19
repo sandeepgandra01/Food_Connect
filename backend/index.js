@@ -7,6 +7,7 @@ import donationRoutes from './routes/donationRoutes.js';
 import { errorHandler } from './middleware.js';
 import path from 'path';
 import cors from 'cors';
+import adminrouter from './routes/adminRoutes.js';
 
 const app = express();
 config(); 
@@ -27,8 +28,7 @@ app.use('/donor', donorroute);
 app.use('/ngo', ngorouter);
 app.use('/donation', donationRoutes);
 app.use("/uploads", express.static("uploads"));
-
-
+app.use("/admin",adminrouter);
 
 connectDb(dbUrl)
 .then(()=>{

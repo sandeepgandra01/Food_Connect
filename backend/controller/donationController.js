@@ -1,6 +1,7 @@
 import donation from "../schema/donationModel.js";
 import donor from "../schema/donorModel.js"
 import mongoose from "mongoose";
+import ngo from "../schema/ngoModel.js";
 
 // CREATE DONATION
 export const createDonation = async (req, res) => {
@@ -64,10 +65,12 @@ export const getPendingDonor = async (req, res) => {
     console.log("getpendingdonor")
     const donorId =  req.userId;
     console.log(donorId)
-    console.log(await donation.find({donor: req.userId, status: "accepted"}))
+    // console.log(await donation.find({donor: req.userId, status: "accepted"}))
+    const thresholdTime = new Date(now.getTime() - tenHours);
     const donations = await donation.find({
       donor: req.userId,
-      status: "accepted"
+      status: "accepted",
+      acceptedAt: { $lt: thresholdTime }
     })
     .populate("acceptedBy", "name phone")
     .sort({ acceptedAt: -1 });
@@ -84,10 +87,12 @@ export const getPendingNgo = async (req, res) => {
     console.log("getpendingngo")
     const ngoId = req.userId;
     console.log(await donation.find({status: "accepted"}))
-
+    const thresholdTime = new Date(Date.now() - 10 * 60 * 60 * 1000);
     const donations = await donation.find({
       acceptedBy: ngoId,
-      status: "accepted"})
+      status: "accepted",
+      acceptedAt: { $lt: thresholdTime }
+    })
     .populate("donor","name phone")
     .sort({ acceptedAt: -1 });
     console.log(donations)
@@ -118,6 +123,11 @@ export const myDonations = async (req, res) => {
 
 export const acceptDonation = async (req, res) => {
   try {
+    // const ngoid = await ngo.findById(userId)
+    // if(!ngoid.isVerified){
+    //   const err = new Error("Ngo is not verified");
+    //   throw err;
+    // }
     const  donationId  = req.params.id;
     console.log(donationId)
     if (!donationId){
@@ -174,6 +184,26 @@ export const markAsCompleted = async (req, res) => {
     await obj.save();
 
     return res.status(200).json({ message: "Donation marked as completed" });
+
+  } catch (err) {
+    return res.status(500).json({ message: err.message });
+  }
+};
+
+
+// GET accepted donations (for NGO)
+export const getAcceptedDonations = async (req, res) => {
+  try {
+    const ngoId = req.userId; // from auth middleware
+
+    const accepted = await donation.find({
+      acceptedBy: ngoId,
+      status: "accepted"
+    })
+    .populate("donor", "name phone")
+    .sort({ acceptedAt: -1 });
+
+    return res.json(accepted);
 
   } catch (err) {
     return res.status(500).json({ message: err.message });

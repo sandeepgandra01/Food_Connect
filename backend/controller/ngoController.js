@@ -12,7 +12,12 @@ export const registerNgo = async(req,res)=>{
     if(!phone||!name||!password||!email||!address||!registrationNumber){
         return res.status(400).json({message:"Complete all details"});
     }
-
+    let existedmail = await ngo.findOne({email:email})
+    let existedphone = await ngo.findOne({phone: phone})
+    if(existedmail || existedphone){
+      const err = new Error("User exists, please login");
+      throw err;
+    }
     let hashpwd = await hash(password, 10);
 
     let obj = new ngo({

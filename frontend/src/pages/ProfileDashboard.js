@@ -7,8 +7,8 @@ import {
   FaSignOutAlt,
   FaHome
 } from "react-icons/fa";
-import "./dashboard.css";
 import axios from "axios";
+import './dashboard.css';
 
 function ProfileDashboard() {
   const navigate = useNavigate();
@@ -148,6 +148,7 @@ const fetchPending = async () => {
 
         <h4>{item.foodName}</h4>
         <p><strong>Quantity:</strong> {item.quantity}</p>
+
         <p>
           <strong>Accepted On:</strong>{" "}
           {new Date(item.acceptedAt).toLocaleString()}
@@ -156,12 +157,10 @@ const fetchPending = async () => {
         {role === "donor" && (
           <>
             <p>
-              <strong>Accepted By:</strong>{" "}
-              {item.acceptedBy?.name}
+              <strong>Accepted By:</strong> {item.acceptedBy?.name}
             </p>
             <p>
-              <strong>Contact:</strong>{" "}
-              {item.acceptedBy?.phone}
+              <strong>Contact:</strong> {item.acceptedBy?.phone}
             </p>
           </>
         )}
