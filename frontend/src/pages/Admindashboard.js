@@ -81,7 +81,7 @@ const d = await axios.get(
     fetchData();
     }catch(err){
       console.log(err.message);
-      alert(err.message)
+      alert(err.response?.data.err.message)
     }
   };
 

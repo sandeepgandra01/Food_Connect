@@ -166,7 +166,7 @@ const handleComplete = async (id) => {
           )}
         </div>
         <div className="pending-donation">
-  <h2>Pending Donations</h2>
+  <h2>Pending Donations to Pickup</h2>
 
   {pending.length === 0 ? (
     <p>No pending donations</p>
@@ -189,6 +189,9 @@ const handleComplete = async (id) => {
             </p>
             <p>
               <strong>Contact:</strong> {item.acceptedBy?.phone}
+            </p>
+            <p>
+              <strong>Accepted At:</strong>{item.acceptedAt}
             </p>
             
           </>

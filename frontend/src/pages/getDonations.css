@@ -56,14 +56,18 @@ h2 {
 }
 
 .status.available {
-  background: #28a745;
+  background: orangered;
 }
 
-.status.requested {
-  background: #ffc107;
+.status.accepted {
+  background: blue;
   color: black;
 }
 
 .status.completed {
-  background: #007bff;
+  background: green;
+}
+
+.status.expired{
+  background: red;
 }

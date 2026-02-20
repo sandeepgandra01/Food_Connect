@@ -136,8 +136,8 @@ body.dashboard-page #root {
 
 /* GREEN CARD */
 .highlight {
-  background: #16a34a;
-  color: white;
+  background: green;
+  /* color: white; */
 }
 
 .highlight h2 {

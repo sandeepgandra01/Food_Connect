@@ -10,8 +10,8 @@ const createAdmin = async () => {
 
     await admin.create({
       name: "sandeep",
-      email: "sandeep@gmail.com",
-      phone: "8897416158",
+      email: "sandeep01@gmail.com",
+      phone: "8297529475",
       password: hashedPassword,
       role: "admin"
     });

@@ -47,7 +47,7 @@ export const createDonation = async (req, res) => {
   }
 };
 
-// GET ALL AVAILABLE DONATIONS - anyone can view
+
 export const getAllDonations = async (req, res) => {
   try {
     const donations = await donation.find({ status: "available" })
@@ -110,7 +110,7 @@ export const myDonations = async (req, res) => {
     const donorId = req.userId;
 
     const donations = await donation.find({ donor: donorId })
-      .populate("acceptedBy", "organizationName phone")
+      .populate("acceptedBy", "name phone")
       .sort({ createdAt: -1 });
 
     return res.json(donations);
@@ -143,7 +143,6 @@ export const acceptDonation = async (req, res) => {
     }
       
     if (obj.status !== "available"){
-      console.log("Donation accepted")
       return res.status(400).json({ message: "Already accepted" });
     }
 
@@ -194,7 +193,7 @@ export const markAsCompleted = async (req, res) => {
 // GET accepted donations (for NGO)
 export const getAcceptedDonations = async (req, res) => {
   try {
-    const ngoId = req.userId; // from auth middleware
+    const ngoId = req.userId; 
 
     const accepted = await donation.find({
       acceptedBy: ngoId,
@@ -210,10 +209,34 @@ export const getAcceptedDonations = async (req, res) => {
   }
 };
 
-export const deleteDonation = async(req,res)=>{
-  try{
 
-  }catch(err){
+export const deleteDonation = async (req, res) => {
+  try {
+    const { id } = req.params;
+    const userId = req.userId; 
 
+    const obj = await donation.findById(id);
+
+    if (!obj) {
+      return res.status(404).json({ message: "Donation not found" });
+    }
+
+    if (obj.donor.toString() !== userId) {
+      return res.status(403).json({ message: "Not allowed" });
+    }
+
+    if (obj.status !== "pending") {
+      return res.status(400).json({ message: "Cannot delete accepted donation" });
+    }
+    
+    await donor.findByIdAndUpdate(userId, {
+      $inc: { totalQuantityDonated: -obj.quantity }
+    });
+    await donation.findByIdAndDelete(id);
+
+    return res.status(200).json({ message: "Donation deleted successfully" });
+
+  } catch (err) {
+    return res.status(500).json({ message: err.message });
   }
-}
+};

@@ -6,14 +6,13 @@ function GetDonations() {
 
   const [donations, setDonations] = useState([]);
   const [loading, setLoading] = useState(true);
-
+  const token = localStorage.getItem("token");
   useEffect(() => {
     fetchDonations();
   }, []);
 
   const fetchDonations = async () => {
     try {
-      const token = localStorage.getItem("token");
 
       const response = await axios.get(
         "http://localhost:3001/donation/my-donations",
@@ -32,6 +31,25 @@ function GetDonations() {
       setLoading(false);
     }
   };
+
+  const handleDelete = async (id) => {
+  if (!window.confirm("Delete this donation?")) return;
+
+  try {
+    await axios.delete(
+      `http://localhost:3001/donation/delete/${id}`,
+      {
+        headers: {
+          Authorization: `Bearer ${token}`
+        }
+      }
+    );
+
+    fetchDonations(); 
+  } catch (err) {
+    alert(err.response?.data?.message || "Error deleting");
+  }
+};
 
   if (loading) return <h2 className="loading">Loading donations...</h2>;
 
@@ -56,11 +74,13 @@ function GetDonations() {
               <p><strong>Quantity:</strong> {item.quantity}</p>
               <p><strong>Address:</strong> {item.address}</p>
               <p><strong>Cooked Time:</strong> {new Date(item.cookedTime).toLocaleString()}</p>
-
               <span className={`status ${item.status}`}>
-                {item.status}
+                {item.status === "available" ? (<p>Pending</p>): item.status}
               </span>
-
+              {item.status === "available" ? (
+                <button className="delete-btn" onClick={() => handleDelete(item._id)}> Delete 
+                </button> ) : null
+              }
             </div>
           ))}
         </div>
