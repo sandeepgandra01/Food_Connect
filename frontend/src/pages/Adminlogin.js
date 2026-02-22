@@ -2,11 +2,13 @@ import React, { useState } from "react";
 import axios from "axios";
 import { useNavigate } from "react-router-dom";
 import "./adminLogin.css";
+import useToast from "../components/useToast.js";
 
 function Adminlogin() {
   const [mobile, setMobile] = useState("");
   const [password, setPassword] = useState("");
   const navigate = useNavigate();
+  const { showToast } = useToast();
 
   const handleLogin = async () => {
     try {
@@ -15,7 +17,6 @@ function Adminlogin() {
         { mobile, password }
       );
 
-      // Store token
       localStorage.setItem("token", res.data.token);
 
       localStorage.setItem(
@@ -26,15 +27,25 @@ function Adminlogin() {
         })
       );
 
-      // Navigate to dashboard
-      navigate("/admin-dashboard");
+      navigate("/admin-dashboard", {
+      state: { type: "login" }
+    });
 
-      // Reload to update navbar immediately
       window.location.reload();
 
     } catch (err) {
       console.log(err);
-      alert("Login Failed");
+      if (err.response) {
+    showToast({
+      icon: "error",
+      title: err.response.data.message
+    });
+  } else {
+    showToast({
+      icon: "error",
+      title: "Server not reachable"
+    });
+  }
     }
   };
 

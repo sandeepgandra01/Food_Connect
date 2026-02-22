@@ -10,7 +10,7 @@ import cors from 'cors';
 import adminrouter from './routes/adminRoutes.js';
 
 const app = express();
-config(); 
+config();
 
 app.use(cors({
     origin: "http://localhost:3000",

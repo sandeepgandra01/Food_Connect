@@ -41,7 +41,6 @@ function Navbar() {
     };
   }, []);
 
-  // Logout
   const handleLogout = () => {
     localStorage.clear();
     navigate("/");
@@ -51,14 +50,12 @@ function Navbar() {
   return (
     <nav className="navbar">
 
-      {/* Logo */}
       <div className="logo">
         <Link to="/" className="logo-link">Food Connect</Link>
       </div>
 
       <ul className="nav-links">
 
-        {/* NOT LOGGED IN */}
         {!user && (
           <>
             <li className="dropdown" ref={loginRef}>
@@ -92,10 +89,8 @@ function Navbar() {
           </>
         )}
 
-        {/* LOGGED IN USERS */}
         {user && (
           <>
-            {/* DONOR ONLY */}
             {user.role === "donor" && (
               <li>
                 <button
@@ -107,7 +102,6 @@ function Navbar() {
               </li>
             )}
 
-            {/* ADMIN ONLY */}
             {user.role === "admin" && (
               <li>
                 <button
@@ -119,16 +113,15 @@ function Navbar() {
               </li>
             )}
 
-            {/* USER MENU */}
             <li className="dropdown">
               <button className="nav-btn">
                 👤 {user.name} ▾
               </button>
 
               <ul className="dropdown-menu">
-                <li>
+                {/* <li>
                   <a onClick={() => navigate("/profile")}>Profile</a>
-                </li>
+                </li> */}
                 <li>
                   <a onClick={handleLogout}>Logout</a>
                 </li>

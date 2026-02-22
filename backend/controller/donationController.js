@@ -3,7 +3,24 @@ import donor from "../schema/donorModel.js"
 import mongoose from "mongoose";
 import ngo from "../schema/ngoModel.js";
 
-// CREATE DONATION
+const expireOldDonations = async () => {
+  const TEN_HOURS = 10 * 60 * 60 * 1000;
+  const thresholdTime = new Date(Date.now() - TEN_HOURS);
+
+  const result = await donation.updateMany(
+    {
+      $or: [
+        { status: "accepted", acceptedAt: { $lt: thresholdTime } },
+        { status: "available", createdAt: { $lt: thresholdTime }}
+      ]
+    },
+    {
+      $set: { status: "expired" }
+    }
+  );
+  console.log(result);
+};
+
 export const createDonation = async (req, res) => {
   try {
     console.log("inside donation function");
@@ -50,9 +67,11 @@ export const createDonation = async (req, res) => {
 
 export const getAllDonations = async (req, res) => {
   try {
+    await expireOldDonations();
+    const TEN_HOURS = 10 * 60 * 60 * 1000;
+    const thresholdTime = new Date(Date.now() - TEN_HOURS);
     const donations = await donation.find({ status: "available" })
-      .populate("donor", "name phone");
-
+      .populate("donor", "name phone").sort({createdAt: -1});
     res.json(donations);
 
   } catch (error) {
@@ -66,18 +85,18 @@ export const getPendingDonor = async (req, res) => {
     const donorId =  req.userId;
     console.log(donorId)
     // console.log(await donation.find({donor: req.userId, status: "accepted"}))
-    const thresholdTime = new Date(now.getTime() - tenHours);
+    await expireOldDonations();
+    const thresholdTime = new Date(Date.now() - 10 * 60 * 60 * 1000);
     const donations = await donation.find({
       donor: req.userId,
       status: "accepted",
-      acceptedAt: { $lt: thresholdTime }
-    })
-    .populate("acceptedBy", "name phone")
-    .sort({ acceptedAt: -1 });
+      acceptedAt: { $gte: thresholdTime }
+    }) .populate("acceptedBy", "name phone") .sort({ acceptedAt: -1 });
     console.log(donations)
     return res.json(donations);
 
   } catch (err) {
+    console.log(err.message)
     return res.status(500).json({ message: err.message });
   }
 };
@@ -85,6 +104,7 @@ export const getPendingDonor = async (req, res) => {
 export const getPendingNgo = async (req, res) => {
   try {
     console.log("getpendingngo")
+    await expireOldDonations();
     const ngoId = req.userId;
     console.log(await donation.find({status: "accepted"}))
     const thresholdTime = new Date(Date.now() - 10 * 60 * 60 * 1000);
@@ -108,10 +128,9 @@ export const getPendingNgo = async (req, res) => {
 export const myDonations = async (req, res) => {
   try {
     const donorId = req.userId;
-
+    await expireOldDonations();
     const donations = await donation.find({ donor: donorId })
-      .populate("acceptedBy", "name phone")
-      .sort({ createdAt: -1 });
+    .populate("acceptedBy", "name phone") .sort({ createdAt: -1 });
 
     return res.json(donations);
 
@@ -123,7 +142,7 @@ export const myDonations = async (req, res) => {
 
 export const acceptDonation = async (req, res) => {
   try {
-    const ngoid = await ngo.findById(userId)
+    const ngoid = await ngo.findById(req.userId)
     if(!ngoid.isVerified){
       const err = new Error("Ngo is not verified");
       throw err;
@@ -190,7 +209,6 @@ export const markAsCompleted = async (req, res) => {
 };
 
 
-// GET accepted donations (for NGO)
 export const getAcceptedDonations = async (req, res) => {
   try {
     const ngoId = req.userId; 

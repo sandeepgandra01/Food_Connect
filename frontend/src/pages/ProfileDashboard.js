@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useLocation } from "react-router-dom";
 import {
   FaUserCircle,
   FaDonate,
@@ -9,13 +9,17 @@ import {
 } from "react-icons/fa";
 import axios from "axios";
 import './dashboard.css';
+import Swal from 'sweetalert2';
+import useToast from "../components/useToast.js";
 
 function ProfileDashboard() {
   const navigate = useNavigate();
+  const location = useLocation();
   const [pending, setPending] = useState([]);
   const token = localStorage.getItem("token");
   const user = JSON.parse(localStorage.getItem("user"));
   const role = localStorage.getItem("role");
+  const { showToast } = useToast();
 
   // Add special class only when dashboard is active
   useEffect(() => {
@@ -25,6 +29,26 @@ function ProfileDashboard() {
       document.body.classList.remove("dashboard-page");
     };
   }, []);
+
+  useEffect(() => {
+    console.log("Toast useeffect!!.");
+  if (!location.state?.type) return;
+  let message = "";
+  if (location.state.type === "login") {
+    console.log(user.name)
+    message = `Welcome back, ${user?.name}! `;
+  }
+  if (location.state.type === "register") {
+    message = "Registration successful! ";
+  }
+  showToast({
+    icon: "success",
+    title: message
+  });
+  console.log("usetoast")
+  window.history.replaceState({}, document.title);
+  console.log("useToast-1")
+}, [location.state]);
 
   if (!token) {
     return (
@@ -55,11 +79,15 @@ const fetchPending = async () => {
 };
 
 const handleComplete = async (id) => {
-  const confirmComplete = window.confirm(
-    "Are you sure you completed this pickup?"
-  );
+ const result = await Swal.fire({
+  title: "Are you sure?",
+  text: "Mark this donation as completed?",
+  icon: "warning",
+  showCancelButton: true,
+  confirmButtonText: "Yes, complete it"
+});
 
-  if (!confirmComplete) return;
+if (!result.isConfirmed) return;
 
   try {
     const token = localStorage.getItem("token");
@@ -72,21 +100,32 @@ const handleComplete = async (id) => {
       }
     );
 
-    alert("Donation marked as completed 🎉");
-    fetchPending(); // refresh list
+    showToast({
+  icon: "success",
+  title: "Donation marked as completed "
+});
+    fetchPending(); 
 
   } catch (err) {
     console.log(err.message);
-    alert("Failed to mark completed");
+    showToast({
+  icon: "error",
+  title: "Failed to mark completed "
+});
   }
 };
 
 
-  const handleLogout = () => {
-    localStorage.clear();
-    navigate("/");
-    window.location.reload();
-  };
+ const handleLogout = () => {
+  localStorage.clear();
+
+  showToast({
+    icon: "success",
+    title: "Logged out successfully"
+  });
+
+  navigate("/");
+};
 
 
   return (

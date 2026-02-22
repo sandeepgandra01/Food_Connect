@@ -2,11 +2,12 @@ import React, { useState } from "react";
 import "./auth.css";
 import axios from "axios";
 import { useNavigate } from "react-router-dom";
+import useToast from "../components/useToast.js";
 
 function NgoRegister() {
 
   const navigate = useNavigate();
-
+  const { showToast } = useToast();
   const [data, setData] = useState({
     name: "",
     email: "",
@@ -48,13 +49,23 @@ function NgoRegister() {
       localStorage.setItem("role",response.data.role)
       console.log(response.data.role)
 
-      alert("Registration successful!");
+      // alert("Registration successful!");
 
-      navigate("/profile");
+      navigate("/profile", { state: { type: "register" } });
 
     } catch (err) {
       console.log(err.response?.data?.message);
-      alert(err.response?.data?.message);
+      if (err.response) {
+    showToast({
+      icon: "error",
+      title: err.response.data.message
+    });
+  } else {
+    showToast({
+      icon: "error",
+      title: "Server not reachable"
+    });
+  }
     }
   }
 

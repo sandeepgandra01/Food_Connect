@@ -2,10 +2,11 @@ import React, { useState } from "react";
 import "./auth.css";
 import axios from "axios";
 import { useNavigate, Link } from "react-router-dom";
+import useToast from "../components/useToast.js";
 
 function DonarLogin() {
   const navigate = useNavigate();
-
+  const { showToast } = useToast();
   const [data, setdata] = useState({
     phone: "",
     password: "",
@@ -29,12 +30,21 @@ function DonarLogin() {
       localStorage.setItem("user", JSON.stringify(response.data.user));
       localStorage.setItem("role", response.data.role);
 
-      navigate("/profile");
-      window.location.reload();
+      navigate("/profile", { state: { type: "login" } });
+      // window.location.reload();
     } catch (err) {
       console.log(err.message);
-      alert("Incorrect email or password");
-      navigate("/donor-login");
+      if (err.response) {
+    showToast({
+      icon: "error",
+      title: err.response.data.message
+    });
+  } else {
+    showToast({
+      icon: "error",
+      title: "Server not reachable"
+    });
+  }
     }
   }
 

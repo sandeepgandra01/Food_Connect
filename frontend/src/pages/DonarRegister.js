@@ -2,10 +2,11 @@ import React, { useState } from "react";
 import "./auth.css";
 import axios from "axios";
 import { useNavigate } from "react-router-dom";
+import useToast from "../components/useToast.js";
 
 function DonarRegister() {
   const navigate = useNavigate();
-
+  const { showToast } = useToast();
   const [data, setData] = useState({
     name: "",
     email: "",
@@ -29,12 +30,22 @@ function DonarRegister() {
       localStorage.setItem("user", JSON.stringify(response.data.user));
       localStorage.setItem("role",response.data.role)
       // alert("Registration Successful!");
-      navigate("/profile");
+      navigate("/profile", { state: { type: "register" } });
 window.location.reload(); // important
 
     } catch (err) {
       console.log(err.message);
-      alert(err.response?.data?.message)
+      if (err.response) {
+    showToast({
+      icon: "error",
+      title: err.response.data.message
+    });
+  } else {
+    showToast({
+      icon: "error",
+      title: "Server not reachable"
+    });
+  }
     }
   }
 
