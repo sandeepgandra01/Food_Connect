@@ -74,13 +74,16 @@ function GetDonations() {
               <p><strong>Quantity:</strong> {item.quantity}</p>
               <p><strong>Address:</strong> {item.address}</p>
               <p><strong>Cooked Time:</strong> {new Date(item.cookedTime).toLocaleString()}</p>
+
+              <div className="donation-actions">
               <span className={`status ${item.status}`}>
-                {item.status === "available" ? (<p>Pending</p>): item.status}
+                {item.status === "available" ? (<p className="action-btn pending">Pending</p>): item.status}
               </span>
               {item.status === "available" ? (
-                <button className="delete-btn" onClick={() => handleDelete(item._id)}> Delete 
+                <button className="action-btn delete" onClick={() => handleDelete(item._id)}> Delete 
                 </button> ) : null
-              }
+                 }
+                </div>
             </div>
           ))}
         </div>

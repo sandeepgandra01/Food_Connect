@@ -150,7 +150,7 @@ const handleComplete = async (id) => {
           </div>
 
           {role === "donor" && (
-            <div className="card highlight">
+            <div className="card-highlight">
               <h4>Total Contribution</h4>
               <h2>{user?.totalQuantityDonated || 0} kgs</h2>
               <p>Food donated so far</p>
@@ -158,7 +158,7 @@ const handleComplete = async (id) => {
           )}
 
           {role === "ngo" && (
-            <div className="card highlight">
+            <div className="card-highlight">
               <h4>Community Service</h4>
               <h2>Active NGO Partner</h2>
               <p>Helping reduce hunger</p>

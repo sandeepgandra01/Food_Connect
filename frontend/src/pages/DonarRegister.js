@@ -96,6 +96,10 @@ window.location.reload(); // important
 
           <button type="submit">Register as Donor</button>
         </form>
+         <p class="auth-switch">
+      Already have an account?
+      <a href="/donor-login">Login</a>
+    </p>
       </div>
     </div>
   );

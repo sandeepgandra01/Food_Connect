@@ -131,6 +131,10 @@ function NgoRegister() {
           <button type="submit">Register as NGO</button>
 
         </form>
+          <p class="auth-switch">
+      Already have an account?
+      <a href="/ngo-login">Login</a>
+    </p>
       </div>
     </div>
   );

@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import "./auth.css";
 import axios from "axios";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, Link } from "react-router-dom";
 
 function NgoLogin() {
   const navigate = useNavigate();
@@ -19,8 +19,8 @@ function NgoLogin() {
 
       localStorage.setItem("token", response.data.token);
       localStorage.setItem("user", JSON.stringify(response.data.user));
-      localStorage.setItem("role",response.data.role)
-      console.log(response.data.role)
+      localStorage.setItem("role", response.data.role);
+
       navigate("/profile");
       window.location.reload();
 
@@ -33,15 +33,14 @@ function NgoLogin() {
   return (
     <div className="auth-container">
       <div className="auth-box">
+
         <h2>NGO Login</h2>
 
         <form onSubmit={handlesubmit}>
 
           <input
             value={data.phone}
-            onChange={(e) =>
-              setdata({ ...data, phone: e.target.value })
-            }
+            onChange={(e) => setdata({ ...data, phone: e.target.value })}
             type="tel"
             placeholder="Phone Number"
             required
@@ -49,9 +48,7 @@ function NgoLogin() {
 
           <input
             value={data.password}
-            onChange={(e) =>
-              setdata({ ...data, password: e.target.value })
-            }
+            onChange={(e) => setdata({ ...data, password: e.target.value })}
             type="password"
             placeholder="Password"
             required
@@ -60,6 +57,12 @@ function NgoLogin() {
           <button type="submit">Login as NGO</button>
 
         </form>
+
+        <p className="auth-switch">
+          Don't have an account?  
+          <Link to="/ngo-register"> Register as NGO</Link>
+        </p>
+
       </div>
     </div>
   );

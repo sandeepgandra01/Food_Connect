@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import "./auth.css";
 import axios from "axios";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, Link } from "react-router-dom";
 
 function DonarLogin() {
   const navigate = useNavigate();
@@ -13,26 +13,28 @@ function DonarLogin() {
   });
 
   async function handlesubmit(e) {
-    e.preventDefault();  
+    e.preventDefault();
 
     try {
-      const response = await axios.post("http://localhost:3001/donor/login", data);
-      if(response.status===401){
-        const err = new Error("Incorrect email or password")
-        throw err
+      const response = await axios.post(
+        "http://localhost:3001/donor/login",
+        data
+      );
+
+      if (response.status === 401) {
+        throw new Error("Incorrect email or password");
       }
+
       localStorage.setItem("token", response.data.token);
       localStorage.setItem("user", JSON.stringify(response.data.user));
-      console.log(response.data.user)
-      localStorage.setItem("role",response.data.role)
-      console.log(response.data.role)
+      localStorage.setItem("role", response.data.role);
+
       navigate("/profile");
-window.location.reload(); // important
-  
+      window.location.reload();
     } catch (err) {
       console.log(err.message);
-      alert("Incorrect email or password")
-      navigate('/donor-login')
+      alert("Incorrect email or password");
+      navigate("/donor-login");
     }
   }
 
@@ -74,6 +76,12 @@ window.location.reload(); // important
 
           <button type="submit">Login as Donor</button>
         </form>
+
+        {/* Register Link */}
+        <p className="auth-switch">
+          Don't have an account?{" "}
+          <Link to="/donor-register">Register as Donor</Link>
+        </p>
       </div>
     </div>
   );

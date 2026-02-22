@@ -214,9 +214,9 @@ export const deleteDonation = async (req, res) => {
   try {
     const { id } = req.params;
     const userId = req.userId; 
-
+    console.log(id, userId)
     const obj = await donation.findById(id);
-
+    console.log(obj)
     if (!obj) {
       return res.status(404).json({ message: "Donation not found" });
     }
@@ -225,7 +225,7 @@ export const deleteDonation = async (req, res) => {
       return res.status(403).json({ message: "Not allowed" });
     }
 
-    if (obj.status !== "pending") {
+    if (obj.status !== "available") {
       return res.status(400).json({ message: "Cannot delete accepted donation" });
     }
     

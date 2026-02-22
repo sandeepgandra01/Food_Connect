@@ -186,12 +186,6 @@ function Home() {
                 Donate Food
               </p>
             )}
-            <p style={{ cursor: "pointer" }} onClick={() => navigate("/about")}>
-              About Us
-            </p>
-            <p style={{ cursor: "pointer" }} onClick={() => navigate("/contact")}>
-              Contact Us
-            </p>
           </div>
 
         </div>

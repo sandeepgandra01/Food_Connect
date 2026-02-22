@@ -55,13 +55,11 @@ h2 {
   color: white;
 }
 
-.status.available {
-  background: orangered;
-}
+
 
 .status.accepted {
-  background: blue;
-  color: black;
+  background: steelblue;
+  color: white;
 }
 
 .status.completed {
@@ -69,5 +67,23 @@ h2 {
 }
 
 .status.expired{
+  background: red;
+}
+.action-btn{
+  padding: 10px 20px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 14px;
+  color: white;
+  margin-right: 10px;
+}
+.pending {
+  background: lightcoral;
+  cursor: default;
+  border-radius: 45px;
+  
+}
+.delete {
   background: red;
 }
