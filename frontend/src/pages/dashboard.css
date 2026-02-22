@@ -1,0 +1,162 @@
+/* ===== MAIN LAYOUT ===== */
+
+.dashboard-layout {
+  display: flex;
+  height: 100vh;
+  background: #f4f6f9;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* ===== SIDEBAR ===== */
+
+.sidebar {
+  width: 240px;
+  background: #1f2a3c;
+  color: #fff;
+  padding-top: 20px;
+  position: fixed;
+  height: 100vh;
+  left: 0;
+  top: 0;
+}
+
+.logo {
+  text-align: center;
+  font-size: 22px;
+  font-weight: bold;
+  margin-bottom: 30px;
+}
+
+.sidebar ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.sidebar ul li {
+  padding: 14px 20px;
+  margin: 6px 12px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.sidebar ul li:hover {
+  background: #2f3e55;
+}
+
+.sidebar ul li.active {
+  background: #4f46e5;
+  font-weight: 600;
+}
+
+.logout {
+  background: #e02424 !important;
+  margin-top: 40px;
+}
+
+.logout:hover {
+  background: #c81e1e !important;
+}
+
+/* ===== MAIN CONTENT ===== */
+
+.dashboard-main {
+  margin-left: 240px;
+  width: calc(100% - 240px);
+  display: flex;
+  flex-direction: column;
+  margin-top: -85px;
+}
+
+/* ===== TOPBAR ===== */
+
+.topbar {
+  height: 70px;
+  padding: 0 30px;
+  background: #fff;
+  border-bottom: 1px solid #e5e7eb;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.topbar h3 {
+  font-size: 22px;
+  font-weight: 600;
+}
+
+.user-info {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 500;
+}
+
+/* ===== CONTENT AREA ===== */
+
+.content {
+  padding: 30px;
+  display: flex;
+  gap: 30px;
+  align-items: flex-start;
+}
+
+/* ===== CARDS ===== */
+
+.card {
+  background: #fff;
+  padding: 25px;
+  border-radius: 14px;
+  width: 320px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+}
+
+.card h4 {
+  margin-bottom: 15px;
+  color: #374151;
+}
+
+.highlight {
+  background: green;
+}
+
+.highlight h2 {
+  font-size: 36px;
+  margin: 10px 0;
+}
+
+.highlight p {
+  opacity: 0.9;
+}
+.content {
+  color: #4b5563;
+  font-size: 14px;
+  line-height: 1.5;
+  background: lightskyblue;
+}
+.card-highlight {
+  background: #4CAF50;
+  color: white;
+  padding: 25px;
+  border-radius: 14px;
+  width: 320px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+}
+
+/* ===== PENDING DONATIONS ===== */
+
+.pending-donation {
+  margin-top: 30px;
+}
+
+.pending-card {
+  background: #fff;
+  padding: 15px;
+  margin-bottom: 15px;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}

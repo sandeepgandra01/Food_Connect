@@ -1,0 +1,90 @@
+.ngo-container {
+  padding: 40px;
+  text-align: center;
+  background: #f4f6f9;
+  min-height: 100vh;
+}
+
+h2 {
+  margin-bottom: 30px;
+}
+
+.loading {
+  text-align: center;
+  margin-top: 50px;
+}
+
+.no-data {
+  font-size: 18px;
+  color: gray;
+}
+
+.ngo-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 25px;
+}
+
+.ngo-card {
+  background: white;
+  border-radius: 12px;
+  padding: 15px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+  transition: 0.3s ease;
+  text-align: left;
+}
+
+.ngo-card:hover {
+  transform: translateY(-5px);
+}
+
+.ngo-image {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  border-radius: 10px;
+  margin-bottom: 10px;
+}
+
+.donor-info {
+  margin-top: 10px;
+  padding: 10px;
+  background: #f8f9fa;
+  border-radius: 8px;
+}
+
+.accept-btn {
+  margin-top: 12px;
+  width: 100%;
+  padding: 8px;
+  background: #28a745;
+  border: none;
+  border-radius: 8px;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.accept-btn:hover {
+  background: #218838;
+}
+
+.search-box {
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+.city-input {
+  padding: 10px 15px;
+  width: 250px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  outline: none;
+  font-size: 14px;
+}
+
+.city-input:focus {
+  border-color: #4CAF50;
+}
+

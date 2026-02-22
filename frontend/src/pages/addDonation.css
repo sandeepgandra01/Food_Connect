@@ -1,0 +1,47 @@
+.donation-container {
+  height: 90vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #f4f7f6;
+}
+
+.donation-box {
+  background: white;
+  padding: 35px;
+  width: 400px;
+  border-radius: 10px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+}
+
+.donation-box h2 {
+  text-align: center;
+  margin-bottom: 20px;
+  color: #0a3d62;
+}
+
+.donation-box form {
+  display: flex;
+  flex-direction: column;
+}
+
+.donation-box input,
+.donation-box textarea {
+  margin-bottom: 12px;
+  padding: 10px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+}
+
+.donation-box button {
+  padding: 12px;
+  background: #2ecc71;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.donation-box button:hover {
+  background: #27ae60;
+}

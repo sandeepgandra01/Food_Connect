@@ -1,0 +1,143 @@
+import React, { useState } from "react";
+import "./auth.css";
+import axios from "axios";
+import { useNavigate } from "react-router-dom";
+
+function NgoRegister() {
+
+  const navigate = useNavigate();
+
+  const [data, setData] = useState({
+    name: "",
+    email: "",
+    phone: "",
+    address: "",
+    registrationNumber: "",
+    password: "",
+    confirmPassword: ""
+  });
+
+  const handleChange = (e) => {
+    setData({ ...data, [e.target.name]: e.target.value });
+  };
+
+  async function handleSubmit(e) {
+    e.preventDefault();
+
+    if (data.password !== data.confirmPassword) {
+      alert("Passwords do not match");
+      return;
+    }
+
+    try {
+      const response = await axios.post("http://localhost:3001/ngo/register",
+        {
+          name: data.name,
+          email: data.email,
+          phone: data.phone,
+          address: data.address,
+          registrationNumber: data.registrationNumber,
+          password: data.password
+        }
+      );
+
+      console.log(response.data);
+
+      localStorage.setItem("token", response.data.token);
+      localStorage.setItem("user", JSON.stringify(response.data.user));
+      localStorage.setItem("role",response.data.role)
+      console.log(response.data.role)
+
+      alert("Registration successful!");
+
+      navigate("/profile");
+
+    } catch (err) {
+      console.log(err.response?.data?.message);
+      alert(err.response?.data?.message);
+    }
+  }
+
+  return (
+    <div className="auth-container">
+      <div className="auth-box">
+        <h2>NGO Registration</h2>
+
+        <form onSubmit={handleSubmit}>
+
+          <input
+            type="text"
+            name="name"
+            placeholder="NGO Name"
+            value={data.name}
+            onChange={handleChange}
+            required
+          />
+
+          <input
+            type="email"
+            name="email"
+            placeholder="Email"
+            value={data.email}
+            onChange={handleChange}
+            required
+          />
+
+          <input
+            type="tel"
+            name="phone"
+            placeholder="Contact Number"
+            value={data.phone}
+            onChange={handleChange}
+            required
+          />
+
+          <input
+            type="text"
+            name="address"
+            placeholder="Address"
+            value={data.address}
+            onChange={handleChange}
+            required
+          />
+
+          <input
+            type="text"
+            name="registrationNumber"
+            placeholder="Registration Number"
+            value={data.registrationNumber}
+            onChange={handleChange}
+            required
+          />
+
+          <input
+            type="password"
+            name="password"
+            placeholder="Password"
+            value={data.password}
+            onChange={handleChange}
+            required
+          />
+
+          <input
+            type="password"
+            name="confirmPassword"
+            placeholder="Confirm Password"
+            value={data.confirmPassword}
+            onChange={handleChange}
+            required
+          />
+
+          <button type="submit">Register as NGO</button>
+
+        </form>
+          <p class="auth-switch">
+      Already have an account?
+      <a href="/ngo-login">Login</a>
+    </p>
+      </div>
+    </div>
+  );
+}
+
+export default NgoRegister;
