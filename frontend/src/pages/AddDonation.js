@@ -5,10 +5,25 @@ import { Navigate, useNavigate } from "react-router-dom";
 
 function AddDonation() {
   const navigate = useNavigate();
-  const now = new Date();
-  const maxTime = now.toISOString().slice(0, 16);
-  const eightHoursAgo = new Date(now.getTime() - 8 * 60 * 60 * 1000);
-  const minTime = eightHoursAgo.toISOString().slice(0, 16);
+  const formatDateTimeLocal = (date) => {
+  const pad = (n) => n.toString().padStart(2, "0");
+
+  return (
+    date.getFullYear() +
+    "-" +
+    pad(date.getMonth() + 1) +
+    "-" +
+    pad(date.getDate()) +
+    "T" +
+    pad(date.getHours()) +
+    ":" +
+    pad(date.getMinutes())
+  );
+};
+ const now = new Date();
+const eightHoursAgo = new Date(now.getTime() - 8 * 60 * 60 * 1000);
+const maxTime = formatDateTimeLocal(now);
+const minTime = formatDateTimeLocal(eightHoursAgo);
 
   const [form, setForm] = useState({
     foodName: "",
@@ -18,14 +33,14 @@ function AddDonation() {
     address: ""
   });
 
-  // ⭐ NEW STATE FOR IMAGE
+  
   const [image, setImage] = useState(null);
 
   const handleChange = (e) => {
     setForm({ ...form, [e.target.name]: e.target.value });
   };
 
-  // ⭐ IMAGE CHANGE
+  
   const handleImage = (e) => {
     setImage(e.target.files[0]);
   };
@@ -36,14 +51,14 @@ function AddDonation() {
     try {
       const token = localStorage.getItem("token");
       console.log(token)
-      // ⭐ CREATE FORMDATA
+      
       const data = new FormData();
       data.append("foodName", form.foodName);
       data.append("quantity", form.quantity);
       data.append("description", form.description);
       data.append("cookedTime", form.cookedTime);
       data.append("address", form.address);
-      data.append("image", image); // VERY IMPORTANT
+      data.append("image", image); 
       console.log(data)
       await axios.post(
         "http://localhost:3001/donation/add",
@@ -86,8 +101,8 @@ function AddDonation() {
 
           <textarea name="description" value={form.description} onChange={handleChange} placeholder="Description" />
 
-          <input name="cookedTime" type="datetime-local" value={form.cookedTime} onChange={handleChange} 
-          min={minTime} max={maxTime}required/>
+          <input name="cookedTime" type="datetime-local" value={form.cookedTime} onChange={handleChange} placeholder="please ensure the food is prepared within 8 hours"
+          max={maxTime} min={minTime}required/>
 
           <input name="address" value={form.address} onChange={handleChange} placeholder="Pickup Address" required />
 

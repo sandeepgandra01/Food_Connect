@@ -9,8 +9,12 @@ import path from 'path';
 import cors from 'cors';
 import adminrouter from './routes/adminRoutes.js';
 
-const app = express();
 config();
+
+console.log("EMAIL_USER:", process.env.EMAIL_USER);
+console.log("EMAIL_PASS:", process.env.EMAIL_PASS);
+
+const app = express();
 
 app.use(cors({
     origin: "http://localhost:3000",
@@ -23,7 +27,6 @@ const port = process.env.PORT || 3002;
 const dbUrl = process.env.DB_URL;
 
 
-// ROUTES
 app.use('/donor', donorroute);
 app.use('/ngo', ngorouter);
 app.use('/donation', donationRoutes);

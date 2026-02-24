@@ -119,9 +119,9 @@ function Navbar() {
               </button>
 
               <ul className="dropdown-menu">
-                {/* <li>
+                <li>
                   <a onClick={() => navigate("/profile")}>Profile</a>
-                </li> */}
+                </li>
                 <li>
                   <a onClick={handleLogout}>Logout</a>
                 </li>

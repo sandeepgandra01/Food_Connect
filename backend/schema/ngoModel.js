@@ -10,6 +10,7 @@ const ngoSchema = new Schema({
   isVerified: { type: Boolean, default: false },
   totalFoodReceived: { type: Number, default: 0 },
   totalPickups: { type: Number, default: 0 },
+  document: { type: String },
   status: {type: String, enum:["pending","approved","rejected"], default:"pending"}
 }, { timestamps: true });
 

@@ -46,7 +46,7 @@ const foodDonationSchema = new Schema({
 foodDonationSchema.pre("save", function() {
   if (this.cookedTime) {
     this.expiryTime = new Date(
-      this.cookedTime.getTime() + 6 * 60 * 60 * 1000
+      this.cookedTime.getTime() + 12 * 60 * 60 * 1000
     );
   }
 });

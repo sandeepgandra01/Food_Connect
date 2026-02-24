@@ -17,57 +17,55 @@ function NgoRegister() {
     password: "",
     confirmPassword: ""
   });
+  const [document, setDocument] = useState(null);
 
   const handleChange = (e) => {
     setData({ ...data, [e.target.name]: e.target.value });
   };
 
   async function handleSubmit(e) {
-    e.preventDefault();
+  e.preventDefault();
 
-    if (data.password !== data.confirmPassword) {
-      alert("Passwords do not match");
-      return;
-    }
+  if (data.password !== data.confirmPassword) {
+    alert("Passwords do not match");
+    return;
+  }
 
-    try {
-      const response = await axios.post("http://localhost:3001/ngo/register",
-        {
-          name: data.name,
-          email: data.email,
-          phone: data.phone,
-          address: data.address,
-          registrationNumber: data.registrationNumber,
-          password: data.password
+  try {
+    const formData = new FormData();
+
+    formData.append("name", data.name);
+    formData.append("email", data.email);
+    formData.append("phone", data.phone);
+    formData.append("address", data.address);
+    formData.append("registrationNumber", data.registrationNumber);
+    formData.append("password", data.password);
+    formData.append("document", document);
+
+    const response = await axios.post(
+      "http://localhost:3001/ngo/register",
+      formData,
+      {
+        headers: {
+          "Content-Type": "multipart/form-data"
         }
-      );
+      }
+    );
 
-      console.log(response.data);
+    localStorage.setItem("token", response.data.token);
+    localStorage.setItem("user", JSON.stringify(response.data.user));
+    localStorage.setItem("role", response.data.role);
 
-      localStorage.setItem("token", response.data.token);
-      localStorage.setItem("user", JSON.stringify(response.data.user));
-      localStorage.setItem("role",response.data.role)
-      console.log(response.data.role)
+    navigate("/profile", { state: { type: "register" } });
 
-      // alert("Registration successful!");
-
-      navigate("/profile", { state: { type: "register" } });
-
-    } catch (err) {
-      console.log(err.response?.data?.message);
-      if (err.response) {
+  } catch (err) {
+    console.log(err);
     showToast({
-      icon: "error",
-      title: err.response.data.message
-    });
-  } else {
-    showToast({
-      icon: "error",
-      title: "Server not reachable"
-    });
+    icon: "fail",
+    title: err.response?.data?.message
+  });
   }
-    }
-  }
+}
 
   return (
     <div className="auth-container">
@@ -127,7 +125,7 @@ function NgoRegister() {
             placeholder="Password"
             value={data.password}
             onChange={handleChange}
-            required
+            required minLength={8}
           />
 
           <input
@@ -136,8 +134,13 @@ function NgoRegister() {
             placeholder="Confirm Password"
             value={data.confirmPassword}
             onChange={handleChange}
+            onKeyDown={(e) => {if (e.key === " ") {e.preventDefault();}}}
             required
           />
+
+          <input type="file" accept=".pdf,.jpg,.jpeg,.png"
+          onChange={(e) => setDocument(e.target.files[0])} 
+          required/>
 
           <button type="submit">Register as NGO</button>
 

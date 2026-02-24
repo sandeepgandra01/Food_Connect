@@ -3,7 +3,7 @@ import ngo from "../schema/ngoModel.js";
 import donor from "../schema/donorModel.js";
 import jwt from "jsonwebtoken";
 import bcrypt from 'bcrypt';
-
+import {sendEmail} from "../mailservice.js";
 
 export const adminLogin = async (req, res) => {
   try {
@@ -35,7 +35,7 @@ export const adminLogin = async (req, res) => {
 // GET PENDING NGOs
 export const getPendingNgos = async (req, res) => {
   try {
-    const ngos = await ngo.find({ isVerified: "false" });
+    const ngos = await ngo.find({ status:"pending" });
     console.log(ngos)
     return res.json(ngos);
   } catch (err) {
@@ -44,10 +44,10 @@ export const getPendingNgos = async (req, res) => {
   }
 };
 
-// GET APPROVED NGOs
+
 export const getActiveNgos = async (req, res) => {
   try {
-    const ngos = await ngo.find({ isVerified: "true" });
+    const ngos = await ngo.find({ status: "approved" });
     console.log(ngos);
     return res.json(ngos);
   } catch (err) {
@@ -56,19 +56,24 @@ export const getActiveNgos = async (req, res) => {
   }
 };
 
-// APPROVE NGO
+
 export const approveNgo = async (req, res) => {
   try {
     console.log(req.params.id)
     const updated = await ngo.findByIdAndUpdate(
       req.params.id,
-      { isVerified: "true" },
-      { new: true }
+      { status : "approved" },
+      { new: true, runValidators: true }
     );
 
     if (!updated) {
       return res.status(404).json({ message: "NGO not found" });
     }
+    await sendEmail(
+    ngo.email,
+    "NGO Approved",
+    `Congratulations ${ngo.name}, your NGO has been approved!`
+  );
 
     return res.json({ message: "Approved Successfully", ngo: updated });
   } catch (err) {
@@ -76,18 +81,27 @@ export const approveNgo = async (req, res) => {
   }
 };
 
-// REJECT NGO
+
 export const rejectNgo = async (req, res) => {
   try {
     console.log(req.params)
     const { id } = req.params;
     console.log(id);
-    const deletedNgo = await ngo.findByIdAndDelete(id);
+    const updated = await ngo.findByIdAndUpdate(
+      req.params.id,
+      { isVerified: false, status : "rejected" },
+      { new: true, runValidators: true }
+    );
 
-    if (!deletedNgo) {
+    if (!updated) {
       return res.status(404).json({ message: "NGO not found" });
     }
-    return res.json({ message: "Rejected Successfully" });
+     await sendEmail(
+    ngo.email,
+    "NGO Rejected",
+    `Congratulations ${ngo.name}, your NGO has been rejected!`
+  );
+    return res.json({ message: "NGO Rejected" });
   } catch (err) {
     return res.status(500).json({ message: err.message });
   }

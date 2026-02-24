@@ -3,47 +3,61 @@ import donor from "../schema/donorModel.js";
 import ngo from "../schema/ngoModel.js";
 import jwt from "jsonwebtoken";
 import { hash, compare } from "bcrypt";
+import {sendEmail} from "../mailservice.js";
 
+export const registerNgo = async (req, res) => {
+  try {
+    console.log("Register ngo")
+    let { name, phone, password, email, address, registrationNumber } = req.body;
 
-export const registerNgo = async(req,res)=>{
-  try{
-    let {name, phone, password, email, address, registrationNumber} = req.body;
-
-    if(!phone||!name||!password||!email||!address||!registrationNumber){
-        return res.status(400).json({message:"Complete all details"});
+    if (!phone || !name || !password || !email || !address || !registrationNumber) {
+      return res.status(400).json({ message: "Complete all details" });
     }
-    let existedmail = await ngo.findOne({email:email})
-    let existedphone = await ngo.findOne({phone: phone})
-    if(existedmail || existedphone){
-      const err = new Error("User exists, please login");
-      throw err;
+    console.log(req.file)
+    if (!req.file) {
+      console.log("Document upload required")
+      return res.status(400).json({ message: "Document upload required" });
     }
+
+    let existedmail = await ngo.findOne({ email });
+    let existedphone = await ngo.findOne({ phone });
+
+    if (existedmail || existedphone) {
+      throw new Error("User exists, please login");
+    }
+
     let hashpwd = await hash(password, 10);
-
+    console.log(req.file.filename)
     let obj = new ngo({
-        name,
-        phone,
-        password:hashpwd,
-        email,
-        address,
-        registrationNumber
+      name,
+      phone,
+      password: hashpwd,
+      email,
+      address,
+      registrationNumber,
+      document: req.file.filename,   
+      status: "pending"
     });
 
     let result = await obj.save();
 
     const token = jwt.sign(
-        {_id: result._id, role: "ngo"},
-        process.env.JWT_SECRET,
-        {expiresIn: "10h"}
+      { _id: result._id, role: "ngo" },
+      process.env.JWT_SECRET,
+      { expiresIn: "10h" }
     );
-    console.log(result)
-    return res.json({token, user: result, role:"ngo"});
 
-  } catch(err){
-    return res.status(400).json({message: err.message});
+    return res.json({
+      token,
+      user: result,
+      role: "ngo"
+    });
+
+  } catch (err) {
+    console.log(err)
+    return res.status(400).json({ message: err.message });
   }
-}
-
+};
 
 
 export const ngologin = async(req, res)=>{
@@ -99,13 +113,21 @@ export const acceptDonation = async (req, res) => {
 
     if (donation.status !== "available")
       return res.status(400).json({ message: "Already accepted" });
-
+    console.log(req.user._id)
     donation.status = "accepted";
     donation.requestedBy = req.user._id;
     donation.acceptedAt = new Date();
 
     await donation.save();
-
+    console.log(donation.donor.email)
+    const result = await sendEmail(
+    donation.donor.email,
+    "Donation Accepted ❤️",
+    `Your donation has been accepted by NGO. Thank you for contribution! 
+    Phone: ${ngo.phone},
+    Name: ${ngo.name}.`
+  );
+  console.log(result)
     return res.json({ message: "Donation accepted successfully" });
 
   } catch (err) {

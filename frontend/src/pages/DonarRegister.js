@@ -92,7 +92,8 @@ window.location.reload(); // important
             onChange={(e) =>
               setData({ ...data, password: e.target.value })
             }
-            required
+            onKeyDown={(e) => {if (e.key === " ") {e.preventDefault();}}}
+            required minLength={8}
           />
 
           <input
