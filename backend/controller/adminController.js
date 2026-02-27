@@ -47,7 +47,7 @@ export const getPendingNgos = async (req, res) => {
 
 export const getActiveNgos = async (req, res) => {
   try {
-    const ngos = await ngo.find({ status: "approved" });
+    const ngos = await ngo.find({ isVerified: true });
     console.log(ngos);
     return res.json(ngos);
   } catch (err) {

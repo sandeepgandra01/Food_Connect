@@ -174,10 +174,10 @@ export const acceptDonation = async (req, res) => {
   obj.donor.email,
 
   "Your donation was accepted",
-  `<p>Your donation has been accepted by ${ngoid.name}.</p>
-   <p>Contact: ${ngoid.phone}</p>
-   <p><p>You have donated <strong>${donor.totalDonations}</strong> times so far.</p>
-<p>That means <strong>${donor.totalQuantityDonated}</strong> food portions have reached people because of you. 🙌</p></p>`
+  `Your donation has been accepted by ${ngoid.name}.
+   Contact: ${ngoid.phone}
+   You have donated ${donor.totalDonations} times so far.
+That means <strong>${donor.totalQuantityDonated} food portions have reached people because of you.`
 );
       console.log(result)
     return res.json({ message: "Donation accepted successfully" });
@@ -215,28 +215,15 @@ export const markAsCompleted = async (req, res) => {
         const result = await sendEmail(
   obj.donor.email,
   "Donation Completed ❤️ Thank You for Spreading Kindness!",
-  `
-  <h2 style="color:#2e7d32;">Donation Successfully Completed 🎉</h2>
-
-  <p>Dear ${obj.donor.name},</p>
-
-  <p>Your food donation has been successfully completed and delivered to those in need. 🌟</p>
-
-  <p>Because of you, someone went to bed with a full stomach today. That is not a small thing — that is impact.</p>
-
-  <p>You are not just donating food… you are sharing care, compassion, and humanity. ❤️</p>
-
-  <hr/>
-
-  <p><strong>NGO Details:</strong></p>
-  <p>Name: ${ngoUser.name}</p>
-  <p>Phone: ${ngoUser.phone}</p>
-  <hr/>
-  <p>We truly appreciate your generosity and kindness. Every contribution you make creates a ripple of change.</p>
-  <p style="color:#2e7d32;"><strong>Keep being the reason someone smiles today. 😊</strong></p>
-  <br/>
-  <p>With gratitude,<br/>
-  <strong>FoodConnect Team</strong></p>`);
+  `Dear ${obj.donor.name},
+  Your food donation has been successfully completed and delivered to those in need.
+ Because of you, someone went to bed with a full stomach today. That is not a small thing — that is impact.
+You are not just donating food… you are sharing care, compassion, and humanity. 
+NGO Details:
+Name: ${ngoUser.name}
+Phone: ${ngoUser.phone}
+With gratitude,
+FoodConnect Team`);
       console.log(result)
     return res.status(200).json({ message: "Donation marked as completed" });
 

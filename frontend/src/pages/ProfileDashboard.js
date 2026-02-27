@@ -144,6 +144,9 @@ if (!result.isConfirmed) return;
               <li onClick={() => navigate("/my-donations")}>
                 📋 My Donations
               </li>
+              <li onClick={()=>navigate('/add-donation')}>
+                ➕ Add Donation
+              </li>
             </>
           )}
 

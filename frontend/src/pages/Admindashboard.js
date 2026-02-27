@@ -138,6 +138,7 @@ const fetchData = async () => {
   <div className="cards-container">
     {pending.map((ngo) => (
       <div key={ngo._id} className="card">
+        <p>{ngo.document}</p>
         <p>{ngo.name}</p>
         <p>{ngo.phone}</p>
         <p>{ngo.email}</p>

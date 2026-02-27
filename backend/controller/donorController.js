@@ -2,6 +2,7 @@ import donation from "../schema/donationModel.js";
 import donor from "../schema/donorModel.js";
 import jwt from 'jsonwebtoken'
 import {hash, compare} from 'bcrypt'
+import { sendEmail } from "../mailservice.js";
 
 export const registerDonor = async(req,res)=>{
     console.log("Inside donor registration")
@@ -26,6 +27,12 @@ export const registerDonor = async(req,res)=>{
         {expiresIn: "10h"}
     )
         console.log(token)
+        await sendEmail(
+          user.email,
+        
+          "Registration successful",
+          `Dear ${user.name}, You have sucsessfully registered with Food Fonnect.`
+        );
         return res.json({token, user, role: "donor"})   
     }
     catch(err){
@@ -39,7 +46,7 @@ export const donorlogin = async(req, res, next)=>{
     console.log("inside donor login")
     try{
         let {phone, password,email} = req.body
-        if(!phone||!password||!email){
+        if(!password||!email){
             let err = new Error("Complete all details")
             throw err;
         }

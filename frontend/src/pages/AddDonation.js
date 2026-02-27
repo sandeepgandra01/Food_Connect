@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import axios from "axios";
 import "./addDonation.css";
 import { Navigate, useNavigate } from "react-router-dom";
+// import useToast from "../components/useToast.js";
 
 function AddDonation() {
   const navigate = useNavigate();
@@ -51,7 +52,7 @@ const minTime = formatDateTimeLocal(eightHoursAgo);
     try {
       const token = localStorage.getItem("token");
       console.log(token)
-      
+      // const {showToast} = useToast();
       const data = new FormData();
       data.append("foodName", form.foodName);
       data.append("quantity", form.quantity);
@@ -70,8 +71,6 @@ const minTime = formatDateTimeLocal(eightHoursAgo);
         }
       );
 
-      alert("Donation Added Successfully ❤️");
-
       setForm({
         foodName: "",
         quantity: "",
@@ -84,6 +83,7 @@ const minTime = formatDateTimeLocal(eightHoursAgo);
       navigate('/profile')
     } catch (err) {
       alert("Failed to add donation");
+      
       console.log(err.response?.data || err.message);
     }
   };

@@ -120,7 +120,7 @@ function Navbar() {
 
               <ul className="dropdown-menu">
                 <li>
-                  <a onClick={() => navigate("/profile")}>Profile</a>
+                { user.role !=="admin" && (<a onClick={() => navigate("/profile")}>Profile</a>)}
                 </li>
                 <li>
                   <a onClick={handleLogout}>Logout</a>

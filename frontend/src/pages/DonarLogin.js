@@ -8,7 +8,6 @@ function DonarLogin() {
   const navigate = useNavigate();
   const { showToast } = useToast();
   const [data, setdata] = useState({
-    phone: "",
     password: "",
     email: ""
   });
@@ -54,7 +53,7 @@ function DonarLogin() {
         <h2>Donor Login</h2>
 
         <form onSubmit={handlesubmit}>
-          <input
+          {/* <input
             value={data.phone}
             onChange={(e) =>
               setdata({ ...data, phone: e.target.value })
@@ -62,7 +61,7 @@ function DonarLogin() {
             type="tel"
             placeholder="Phone Number"
             required
-          />
+          /> */}
 
           <input
             value={data.email}
